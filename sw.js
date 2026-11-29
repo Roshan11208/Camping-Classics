@@ -1,7 +1,9 @@
-const CACHE_NAME = "camping-classics-mobile-20261129";
+const CACHE_NAME = "camping-classics-theme-20261129";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./theme.css",
+  "./theme.js",
   "./vendor/leaflet.min.js",
   "./vendor/leaflet.css",
   "./privacy.html",

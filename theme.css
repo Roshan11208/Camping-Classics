@@ -1,0 +1,49 @@
+.theme-control {
+  position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;
+  border:1px solid var(--border);border-radius:10px;background:var(--alt);color:var(--text);
+}
+.theme-control svg {width:21px;height:21px}
+.theme-control select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.theme-control:focus-within {outline:3px solid #bb882c;outline-offset:2px}
+@media (min-width:901px) {
+  .sidebar-nav-wrap .theme-control {margin-top:auto;order:2}
+}
+@media (max-width:900px) {
+  .sidebar-nav-wrap .theme-control {margin-left:auto;margin-right:8px}
+}
+@media print {.theme-control {display:none}}
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme:dark;--bg:#101b17;--surface:#192923;--alt:#22372d;
+    --text:#e9f3ed;--muted:#b3c7ba;--primary:#95d9b2;--primary-dark:#b5e7c8;
+    --border:#41594a;--accent:#e6bb71;--shadow:0 8px 24px #07110c38;
+  }
+  [data-theme="dark"] :is(.btn.secondary,.btn.light,.master-toggle,.archived-trip-card,.day-planner-status,
+    .day-planner-empty,.packing-search-empty,.site-update-prompt,.range-fields,.skip-link,
+    .policy-header,.policy-article,.browse-arrow,.planner-form input,.planner-form select,
+    .camp-search-form input,.packing-search input,.day-plan-card input,.day-plan-card textarea,.excel-file-label input),
+  [data-theme="dark"] :is(#rangeCalendar,#excelImportSheet,#cookiesPanel:not([hidden])) {
+    background:var(--surface);color:var(--text);border-color:var(--border);
+  }
+  [data-theme="dark"] :is(.planner-result,.policy-summary,.excel-import-modal .sheet-drop,#campMap) {
+    background:var(--alt);color:var(--text);
+  }
+  [data-theme="dark"] :is(.policy-article p,.policy-article li,.range-fields button,#rangeDays small) {color:var(--muted)}
+  [data-theme="dark"] :is(.policy-article a,.range-fields strong) {color:var(--primary)}
+  [data-theme="dark"] :is(.btn.primary,.cta,.feedback-fab,.browse-arrow:hover:not([aria-disabled="true"])) {
+    background:#295f45;color:#fff;
+  }
+  [data-theme="dark"] .range-fields button:is(:hover,[aria-expanded=true]),
+  [data-theme="dark"] .range-nav button,[data-theme="dark"] #rangeDays button {
+    background:var(--alt);color:var(--text);
+  }
+  [data-theme="dark"] #rangeDays button:disabled {color:#8c9d91}
+  [data-theme="dark"] #rangeDays :is(.in-range,button.range-preview:not(.range-edge)),
+  [data-theme="dark"] .excel-import-modal .sheet-drop:is(:hover,:focus-within,.dragging) {background:#304e3f}
+  [data-theme="dark"] #rangeDays .range-edge {background:#397651;color:white}
+  [data-theme="dark"] .leaflet-container {color-scheme:light}
+  [data-theme="dark"] :is(.leaflet-popup-content-wrapper,.leaflet-tooltip,.leaflet-popup-tip) {
+    background:#192923;color:#e9f3ed;
+  }
+  [data-theme="dark"] .leaflet-popup-content a {color:var(--primary)}
+}
