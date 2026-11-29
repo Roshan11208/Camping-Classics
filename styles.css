@@ -451,27 +451,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .menu-btn {
-    display: block;
-  }
-
-  nav {
-    position: absolute;
-    top: 72px;
-    left: 4%;
-    right: 4%;
-    display: none;
-    flex-direction: column;
-    padding: 18px;
-    background: var(--surface);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  nav.open {
-    display: flex;
-  }
-
   h1 {
     font-size: 3rem;
   }
@@ -2831,3 +2810,28 @@ h2 {font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.04em;line-height:1.25}
 #searchMapArea {justify-self:start}
 .camp-pin {border-radius:50%;background:#176344;border:2px solid white;box-shadow:0 0 0 1px #174f3b}
 @media(max-width:600px){#campMap{height:265px}}
+
+@media (max-width: 900px) {
+  .sidebar-header {background:var(--surface)}
+  .sidebar-nav-wrap {min-height:58px}
+  .sidebar-brand {font-size:1.1rem;letter-spacing:-.025em}
+  .menu-btn {
+    display:grid;place-items:center;width:44px;height:44px;border-radius:10px;
+    background:var(--alt);color:var(--primary);cursor:pointer;
+  }
+  .sidebar-nav {
+    display:none;position:absolute;top:100%;left:4%;right:4%;padding:6px;
+    max-height:calc(100dvh - 64px);overflow:auto;background:var(--surface);
+    border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);
+  }
+  .sidebar-nav.open {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .sidebar-nav a {display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px}
+  .sidebar-nav a:hover,.sidebar-nav a:focus-visible {background:var(--alt)}
+}
+@media (max-width: 640px) {
+  .trip-welcome .hero-photo-wrap {height:clamp(160px,46vw,230px);margin:0}
+  .hero-actions .btn {min-height:44px;padding-inline:8px}
+  .footer-base {align-items:flex-start;flex-direction:column;gap:.35rem}
+  .footer-base .legal-links {gap:1.25rem}
+  .footer-base .legal-links a,.footer-base #cookiesOpen {display:inline-flex;align-items:center;min-height:44px}
+}

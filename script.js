@@ -2709,14 +2709,25 @@ if ("IntersectionObserver" in window && observedSections.length > 0) {
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 
-menuBtn.addEventListener("click", () => {
-  navMenu.classList.toggle("open");
+function setMenuOpen(open) {
+  navMenu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuBtn.addEventListener("click", () => setMenuOpen(!navMenu.classList.contains("open")));
+navMenu.addEventListener("click", event => {
+  if (event.target.closest("a")) setMenuOpen(false);
 });
-
-navMenu.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => navMenu.classList.remove("open"));
+document.addEventListener("click", event => {
+  if (navMenu.classList.contains("open") && !sidebarHeader.contains(event.target)) setMenuOpen(false);
 });
-
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navMenu.classList.contains("open")) {
+    setMenuOpen(false);
+    menuBtn.focus();
+  }
+});
+matchMedia("(max-width: 900px)").addEventListener("change", () => setMenuOpen(false));
 
 function updateOfflineStatus() {
   if (!offlineStatus) return;
