@@ -3,7 +3,9 @@
   border:1px solid var(--border);border-radius:10px;background:var(--alt);color:var(--text);
 }
 .theme-control svg {width:21px;height:21px}
-.theme-control select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.theme-control {cursor:pointer;padding:0}
+.theme-control .sun-icon, [data-theme="dark"] .theme-control .moon-icon {display:none}
+[data-theme="dark"] .theme-control .sun-icon {display:block}
 .theme-control:focus-within {outline:3px solid #bb882c;outline-offset:2px}
 @media (min-width:901px) {
   .sidebar-nav-wrap .theme-control {margin-top:auto;order:2}

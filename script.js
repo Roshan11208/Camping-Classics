@@ -2738,43 +2738,67 @@ window.addEventListener("online", updateOfflineStatus);
 window.addEventListener("offline", updateOfflineStatus);
 updateOfflineStatus();
 
-let siteUpdateRegistration = null;
-let siteUpdateRefreshRequested = false;
 let siteUpdateLastCheck = 0;
+let offeredWorker = null;
+let refreshRequested = false;
+const updatePrompt = document.getElementById("siteUpdatePrompt");
 function offerSiteUpdate(registration) {
-  if (!registration.waiting || !navigator.serviceWorker.controller) return;
-  siteUpdateRegistration = registration;
-  document.getElementById("siteUpdatePrompt").hidden = false;
+  const worker = registration.waiting;
+  if (!worker || !navigator.serviceWorker.controller || worker === offeredWorker) return;
+  offeredWorker = worker;
+  const channel = new MessageChannel();
+  function finish(release) {
+    channel.port1.close();
+    if (registration.waiting !== worker || offeredWorker !== worker) return;
+    if (release === document.documentElement.dataset.release) {
+      // A network-first navigation can already be displaying the new release.
+      worker.postMessage({type: "SKIP_WAITING"});
+    } else {
+      updatePrompt.hidden = false;
+    }
+  }
+  const timeout = setTimeout(() => finish(null), 1500);
+  channel.port1.onmessage = event => {
+    clearTimeout(timeout);
+    finish(event.data);
+  };
+  worker.postMessage({type: "GET_RELEASE"}, [channel.port2]);
 }
 document.getElementById("dismissSiteUpdate").addEventListener("click", () => {
-  document.getElementById("siteUpdatePrompt").hidden = true;
+  updatePrompt.hidden = true;
 });
 document.getElementById("refreshSiteUpdate").addEventListener("click", () => {
+  if (refreshRequested) return;
   try { saveCurrentState(); } catch (_) {
     document.getElementById("siteUpdateMessage").textContent = "Could not save this trip. Download a trip backup before refreshing.";
     return;
   }
-  if (siteUpdateRegistration?.waiting) {
-    siteUpdateRefreshRequested = true;
-    document.getElementById("refreshSiteUpdate").disabled = true;
-    siteUpdateRegistration.waiting.postMessage({type:"SKIP_WAITING"});
-  } else window.location.reload();
+  updatePrompt.hidden = true;
+  if (offeredWorker?.state !== "installed") return;
+  refreshRequested = true;
+  offeredWorker.postMessage({type:"SKIP_WAITING"});
 });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (siteUpdateRefreshRequested) window.location.reload();
+    updatePrompt.hidden = true;
+    offeredWorker = null;
+    if (refreshRequested) {
+      refreshRequested = false;
+      window.location.reload();
+    }
   });
   window.addEventListener("load", async () => {
     try {
       const registration = await navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"});
-      siteUpdateRegistration = registration;
-      offerSiteUpdate(registration);
-      registration.addEventListener("updatefound", () => {
+      function watchInstallation() {
         const worker = registration.installing;
         worker?.addEventListener("statechange", () => {
           if (worker.state === "installed") offerSiteUpdate(registration);
         });
-      });
+      }
+      registration.addEventListener("updatefound", watchInstallation);
+      watchInstallation();
+      offerSiteUpdate(registration);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && navigator.onLine && Date.now() - siteUpdateLastCheck > 60000) {
           siteUpdateLastCheck = Date.now();
