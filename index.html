@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-toggle-20261129">
+<html lang="en" data-release="camping-classics-dashboard-1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,13 +11,13 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#163e32" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=1"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
     <div class="nav sidebar-nav-wrap">
       <a class="brand sidebar-brand" href="#home" aria-label="Camping Classics home">
-        <span class="brand-short">CC</span>
+        <span class="brand-short"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></span>
         <span class="brand-full">Camping Classics</span>
       </a>
 
@@ -32,12 +32,12 @@
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 
       <nav id="navMenu" class="sidebar-nav" aria-label="Main navigation">
-        <a href="#planner"><span class="nav-icon" aria-hidden="true">🧭</span><span class="nav-label">Trip Planner</span></a>
-        <a href="#checklist"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-label">Checklist</span></a>
-        <a href="#saved-trips"><span class="nav-icon" aria-hidden="true">💾</span><span class="nav-label">Saved Trips</span></a>
-        <a href="#guides"><span class="nav-icon" aria-hidden="true">📖</span><span class="nav-label">Guides</span></a>
-        <a href="#games"><span class="nav-icon" aria-hidden="true">🎲</span><span class="nav-label">Games</span></a>
-        <a href="#camp-finder"><span class="nav-icon" aria-hidden="true">📍</span><span class="nav-label">Camp Finder</span></a>
+        <a href="#planner"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></span><span class="nav-label">Trip Planner</span></a>
+        <a href="#checklist"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4"/></svg></span><span class="nav-label">Checklist</span></a>
+        <a href="#saved-trips"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span><span class="nav-label">Saved Trips</span></a>
+        <a href="#guides"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></svg></span><span class="nav-label">Guides</span></a>
+        <a href="#games"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 8h1M15 15h1M11.5 11.5h1"/></svg></span><span class="nav-label">Games</span></a>
+        <a href="#camp-finder"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></span><span class="nav-label">Camp Finder</span></a>
       </nav>
 </div>
   </header>
@@ -45,10 +45,10 @@
   <main>
     <section class="hero trip-welcome" id="home">
       <div class="container hero-grid">
-        <div><p class="eyebrow">A little planning. A lot of adventure.</p>
+        <div class="welcome-copy"><p class="eyebrow">Camping Classics</p>
           <h1>Your next campout<br><em>starts here.</em></h1>
-          <p class="hero-copy">Plan the days. Pack the essentials. Make room for the good stuff.</p>
-          <div class="hero-actions"><a class="btn primary" href="#planner">Plan a trip</a><a class="btn secondary" href="#saved-trips">My saved trips</a></div>
+          <p class="hero-copy">A packing list, a campsite, and a plan for each day.</p>
+          <div class="hero-actions"><a class="btn primary" href="#planner">Plan a trip</a><a class="btn secondary" href="#saved-trips">Saved trips</a></div>
         </div>
         <div class="hero-photo-wrap" aria-label="Camping photographs">
           <button id="nextHeroPhoto" type="button" aria-label="Show next camping photo"></button>
@@ -58,12 +58,16 @@
         </div>
       </div>
     </section>
+    <nav class="container dashboard-shortcuts" aria-label="Trip tools">
+<a href="#checklist"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4"/></svg></span><span><strong>Packing checklist</strong><small id="dashboardPacking">View your packing list</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
+<a href="#saved-trips"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span><span><strong>Saved trips</strong><small id="dashboardTrips">Trips on this device</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
+<a href="#camp-finder"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></span><span><strong>Camp finder</strong><small>Explore the map</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
+    </nav>
     <section class="section" id="planner">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Trip Planner</p>
-          <h2>Let’s plan your getaway</h2>
-          <p>Tell us who’s coming and what you have in mind. Your packing list starts here.</p>
+          <h2>Trip planner</h2>
+          <p>Choose who’s coming and what you’ll do. We’ll build your packing list.</p>
         </div>
 
         <div class="starter-panel">
@@ -848,7 +852,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="script.js?v=toggle-1" integrity="sha384-h+WUQCWsU4kc75dE45RLFHicm7iiDUPhkUI89Wgsq/OY6TG76XcZKlajW+pD9/to"></script>
+  <script src="script.js?v=dashboard-1" integrity="sha384-urQ+UpRJ+861QVLrCWivYUM1tj3eaDdkgPBOCTmBQa7yAxFqYtlDlQbSxfMQhO1A"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
   <script src="hero-photos.js?v=consent-20261126" integrity="sha384-hOeYdmnxlT+uD8H9s1/f8mwhzp0brtG8g5QaauHmsoy6MTOMepWOikxpxbe9y5M5"></script>

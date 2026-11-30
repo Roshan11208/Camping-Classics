@@ -223,6 +223,7 @@ function updateProgress() {
   const { total, checked, percent } = checklistProgressStats();
 
   progressText.textContent = `${checked} of ${total} packed`;
+  document.getElementById("dashboardPacking").textContent = currentPlannerSettings || checked ? progressText.textContent : "View your packing list";
   progressPercent.textContent = `${percent}%`;
   packingProgressFill.style.width = `${percent}%`;
   packingProgressBar.setAttribute("aria-valuenow", String(percent));
@@ -1504,6 +1505,7 @@ function renderSavedTrips() {
   updateTripStorageStatus();
   const trips = loadSavedTrips().sort((a, b) => b.updatedAt - a.updatedAt);
 
+  document.getElementById("dashboardTrips").textContent = trips.length === 1 ? "1 trip on this device" : trips.length + " trips on this device";
   if (trips.length === 0) {
     savedTripsList.innerHTML = `
       <div class="saved-trip-empty">
