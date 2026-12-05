@@ -1,4 +1,4 @@
-const CACHE_NAME = "camping-classics-accounts-2";
+const CACHE_NAME = "camping-classics-accounts-3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
   "./assets/camp-sunrise.jpg",
   "./assets/camp-forest.jpg",
   "./assets/camp-night.jpg",
-  "./styles.css?v=mobile-20261129",
+  "./styles.css?v=security-1",
   "./hero-photos.js?v=consent-20261126",
   "./card-browser.css?v=58",
   "./card-browser.js?v=58",

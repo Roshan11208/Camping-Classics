@@ -2835,3 +2835,6 @@ h2 {font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.04em;line-height:1.25}
   .footer-base .legal-links {gap:1.25rem}
   .footer-base .legal-links a,.footer-base #cookiesOpen {display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Hidden bot trap in the feedback form */
+.feedback-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

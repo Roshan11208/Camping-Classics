@@ -1984,6 +1984,12 @@ if (feedbackForm) {
     const area = feedbackArea.value;
     const comment = feedbackComment.value.trim();
     if (!["yes", "not_yet"].includes(useful) || !["trip_planner", "checklist", "saved_trips", "camp_finder", "guides", "games", "other"].includes(area) || comment.length > 30 || !feedbackForm.reportValidity()) return;
+    const trap = document.getElementById("feedbackWebsite");
+    const lastSent = Number(localStorage.getItem("camping-classics-feedback-sent")) || 0;
+    if (Date.now() - lastSent < 60000) {
+      feedbackStatus.textContent = "Thanks! You just sent feedback. Wait a minute before sending more.";
+      return;
+    }
     const endpoint = feedbackForm.dataset.endpoint;
     if (!endpoint) {
       const link = document.createElement("a");
@@ -2001,9 +2007,11 @@ if (feedbackForm) {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {"Accept": "application/json", "Content-Type": "application/json"},
-        body: JSON.stringify({usefulness: useful, improvement_area: area, comment})
+        // _gotcha is Formspree's bot trap: people never see it, bots fill it in and get dropped.
+        body: JSON.stringify({usefulness: useful, improvement_area: area, comment, _gotcha: trap ? trap.value : ""})
       });
       if (!response.ok) throw new Error("Submission failed");
+      try { localStorage.setItem("camping-classics-feedback-sent", String(Date.now())); } catch (_) {}
     } catch {
       feedbackStatus.textContent = "Feedback could not be sent. Your answers are here so you can try again.";
       return;
