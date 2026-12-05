@@ -1,8 +1,8 @@
-const CACHE_NAME = "camping-classics-dashboard-1";
+const CACHE_NAME = "camping-classics-dashboard-2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./dashboard.css?v=1",
+  "./dashboard.css?v=2",
   "./theme.css?v=toggle-1",
   "./theme.js?v=toggle-1",
   "./vendor/leaflet.min.js",
@@ -18,6 +18,10 @@ const CORE_ASSETS = [
   "./card-browser.js?v=58",
   "./script.js?v=dashboard-1",
   "./manifest.webmanifest",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
+  "./assets/icon-180.png",
   "./privacy.js?v=consent-20261126",
   "./excel.js?v=57",
   "./excel-worker.js",
