@@ -1,4 +1,4 @@
-const CACHE_NAME = "camping-classics-dashboard-2";
+const CACHE_NAME = "camping-classics-accounts-1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,9 @@ const CORE_ASSETS = [
   "./hero-photos.js?v=consent-20261126",
   "./card-browser.css?v=58",
   "./card-browser.js?v=58",
-  "./script.js?v=dashboard-1",
+  "./accounts.js?v=1",
+  "./account.css?v=1",
+  "./script.js?v=accounts-1",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
@@ -60,6 +62,7 @@ self.addEventListener("fetch", (event) => {
 
   // Only cache this site's own assets. External campground/data calls remain network-first.
   if (url.origin !== self.location.origin) return;
+  if (url.searchParams.has("code") || url.searchParams.has("error")) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {

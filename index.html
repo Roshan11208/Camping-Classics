@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-dashboard-2">
+<html lang="en" data-release="camping-classics-accounts-1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="theme-color" content="#163e32" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=1"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
@@ -24,6 +24,12 @@
 
       <button class="sidebar-pin" id="sidebarPin" type="button" aria-label="Keep sidebar open" aria-pressed="false">
         <svg class="sidebar-pin-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="account-button" id="accountButton" type="button" aria-label="Sign in" aria-haspopup="dialog">
+        <span class="account-avatar" id="accountAvatar" aria-hidden="true"></span>
+        <svg class="account-signin-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.6c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>
+        <span class="account-button-label nav-label" id="accountButtonLabel">Sign in</span>
       </button>
 
       <button class="theme-control" id="themeChoice" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -292,7 +298,17 @@
           <p>Save, share, duplicate, and revisit your camping plans. Completed trips can be archived so your upcoming trips stay organized.</p>
         </div>
 
-        <p class="device-note">Saved on this browser and device. Back up your trips to keep a separate copy.</p>
+        <div class="account-trips-note" id="accountTripsNote" data-kind="signed-out">
+          <p id="accountTripsNoteText">Sign in to save trips and open them on any device.</p>
+          <button class="btn secondary compact-btn" id="accountTripsNoteAction" type="button">Sign in</button>
+        </div>
+        <div class="account-import" id="accountImportNotice" hidden>
+          <p id="accountImportText"></p>
+          <div class="account-import-actions">
+            <button class="btn primary compact-btn" id="accountImportAdd" type="button"><span class="btn-label">Add trips</span></button>
+            <button class="btn secondary compact-btn" id="accountImportLater" type="button">Not now</button>
+          </div>
+        </div>
         <div class="trip-backup-actions">
           <button class="btn secondary" id="exportTripBackup" type="button">Download trip backup</button>
           <button class="btn secondary" id="restoreTripBackup" type="button">Restore from backup</button>
@@ -665,6 +681,79 @@
 
 
 
+  <dialog class="account-dialog account-signin" id="accountSignIn" aria-labelledby="accountSignInTitle" aria-describedby="accountSignInLede" data-step="start">
+    <div class="account-sheet">
+      <div class="account-sheet-photo" aria-hidden="true"><img src="assets/camp-night.jpg" width="1280" height="1920" alt="" decoding="async" loading="lazy"></div>
+      <button class="account-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="account-sheet-body">
+        <h2 id="accountSignInTitle">Sign in to Camping Classics</h2>
+        <p class="account-lede" id="accountSignInLede">Save trips to your account and open them on any device.</p>
+        <p class="account-error" id="accountSignInError" role="alert" hidden></p>
+
+        <div class="account-step" data-for="start">
+          <button class="account-google" id="accountGoogle" type="button"><svg class="google-mark" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="btn-label">Continue with Google</span></button>
+          <button class="account-link-btn account-email-only" id="accountUseEmail" type="button">Use email instead</button>
+        </div>
+
+        <form class="account-step account-email-only" data-for="email" id="accountEmailForm" novalidate>
+          <label class="account-field-label" for="accountEmail">Email</label>
+          <input class="account-input" id="accountEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          <button class="btn primary account-wide-btn" id="accountSendCode" type="submit"><span class="btn-label">Email me a code</span></button>
+          <button class="account-link-btn" id="accountBack" type="button">Back</button>
+        </form>
+
+        <form class="account-step account-email-only" data-for="code" id="accountCodeForm" novalidate>
+          <p class="account-code-note">Enter the 6-digit code we sent to <strong id="accountCodeEmail"></strong>.</p>
+          <label class="account-field-label" for="accountCode">Code</label>
+          <input class="account-input account-code-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="000000">
+          <button class="btn primary account-wide-btn" id="accountVerify" type="submit"><span class="btn-label">Sign in</span></button>
+          <button class="account-link-btn" id="accountResend" type="button">Send a new code</button>
+        </form>
+
+        <p class="account-fine">By continuing, you confirm you're 13 or older and agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Your email is used only to sign you in.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="account-dialog account-panel" id="accountPanel" aria-labelledby="accountPanelName">
+    <div class="account-sheet">
+      <button class="account-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="account-sheet-body">
+        <div class="account-identity">
+          <span class="account-avatar account-avatar-lg" id="accountPanelAvatar" aria-hidden="true"></span>
+          <div>
+            <h2 id="accountPanelName">Account</h2>
+            <p id="accountPanelEmail" hidden></p>
+          </div>
+        </div>
+        <div class="account-sync-card">
+          <p class="account-sync-status" id="accountPanelStatus" role="status"></p>
+          <p class="account-sync-trips" id="accountPanelTrips"></p>
+        </div>
+        <button class="btn primary account-wide-btn" id="accountReauth" type="button" hidden>Sign in again</button>
+        <button class="btn secondary account-wide-btn" id="accountSignOut" type="button"><span class="btn-label">Sign out</span></button>
+        <div class="account-danger-zone">
+          <button class="account-link-btn account-danger-link" id="accountDelete" type="button"><span class="btn-label">Delete account</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="account-dialog account-confirm" id="accountConfirm" aria-labelledby="accountConfirmTitle" aria-describedby="accountConfirmBody">
+    <div class="account-sheet">
+      <div class="account-sheet-body">
+        <h2 id="accountConfirmTitle"></h2>
+        <p class="account-lede" id="accountConfirmBody"></p>
+        <div class="account-confirm-actions">
+          <button class="btn secondary" id="accountConfirmCancel" type="button" data-close autofocus>Cancel</button>
+          <button class="btn primary" id="accountConfirmOk" type="button" data-close><span class="btn-label">Confirm</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="account-toast" id="accountToast" role="status" aria-live="polite"></div>
+
   <button class="feedback-fab" id="feedbackButton" type="button" aria-label="Give Feedback">
     <svg class="feedback-fab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
     <span class="feedback-fab-label">Give Feedback</span>
@@ -854,7 +943,8 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="script.js?v=dashboard-1" integrity="sha384-urQ+UpRJ+861QVLrCWivYUM1tj3eaDdkgPBOCTmBQa7yAxFqYtlDlQbSxfMQhO1A"></script>
+  <script src="accounts.js?v=1" integrity="sha384-odsLnnXkVArT2EFzuDmg/n9hM5FxiKT+HGhCLJVBUZ17ZczGElISRxu8vHKMEfpM"></script>
+  <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
   <script src="hero-photos.js?v=consent-20261126" integrity="sha384-hOeYdmnxlT+uD8H9s1/f8mwhzp0brtG8g5QaauHmsoy6MTOMepWOikxpxbe9y5M5"></script>

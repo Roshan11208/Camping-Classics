@@ -934,9 +934,15 @@ function tripDateLabel(settings) {
 function updateTripStorageStatus() {
   const status = document.getElementById("tripStorageStatus");
   if (!status) return;
-  status.textContent = currentTripId
-    ? "Saved trip · Changes save automatically on this device."
-    : "Draft saved on this device. Choose Save Current Trip to add it to Saved Trips.";
+  if (accountSignedIn()) {
+    status.textContent = currentTripId
+      ? "Saved trip. Changes save to your account automatically."
+      : "Draft on this device. Choose Save Current Trip to add it to your account.";
+  } else {
+    status.textContent = currentTripId
+      ? "Saved on this device only. Sign in and add it to your account to keep it synced."
+      : "Draft on this device. Sign in and choose Save Current Trip to keep it.";
+  }
 }
 
 function updateTripSummary() {
@@ -1247,7 +1253,7 @@ resetChecklist.addEventListener("click", () => {
 
 function loadSavedTrips() {
   try {
-    const saved = localStorage.getItem(SAVED_TRIPS_KEY);
+    const saved = localStorage.getItem(savedTripsKey());
     const raw = saved ? JSON.parse(saved) : [];
     if (!Array.isArray(raw)) return [];
     return raw.filter(trip => trip && typeof trip === "object" && typeof trip.id === "string").map(trip => ({
@@ -1265,8 +1271,24 @@ function loadSavedTrips() {
   }
 }
 
+function savedTripsKey() {
+  return window.CampAccount ? window.CampAccount.tripsKey() : SAVED_TRIPS_KEY;
+}
+
 function writeSavedTrips(trips) {
-  localStorage.setItem(SAVED_TRIPS_KEY, JSON.stringify(trips));
+  const key = savedTripsKey();
+  const before = localStorage.getItem(key);
+  try {
+    localStorage.setItem(key, JSON.stringify(trips));
+  } catch (error) {
+    if (saveTripStatus) saveTripStatus.textContent = "This device is out of storage space, so the trip couldn't be saved. Download a trip backup, then delete old trips.";
+    throw error;
+  }
+  if (window.CampAccount && window.CampAccount.isSignedIn()) window.CampAccount.recordChange(before, trips);
+}
+
+function accountSignedIn() {
+  return Boolean(window.CampAccount && window.CampAccount.isSignedIn());
 }
 
 function checklistCompletion(checklist) {
@@ -1505,12 +1527,20 @@ function renderSavedTrips() {
   updateTripStorageStatus();
   const trips = loadSavedTrips().sort((a, b) => b.updatedAt - a.updatedAt);
 
-  document.getElementById("dashboardTrips").textContent = trips.length === 1 ? "1 trip on this device" : trips.length + " trips on this device";
+  const place = accountSignedIn() ? "in your account" : "on this device";
+  document.getElementById("dashboardTrips").textContent = !accountSignedIn() && trips.length === 0
+    ? "Sign in to save trips"
+    : (trips.length === 1 ? "1 trip " : trips.length + " trips ") + place;
   if (trips.length === 0) {
-    savedTripsList.innerHTML = `
+    savedTripsList.innerHTML = accountSignedIn() ? `
       <div class="saved-trip-empty">
         <h3>No saved trips yet</h3>
-        <p>Generate a packing list, give the trip a name, and choose <strong>Save Current Trip</strong>.</p>
+        <p>Generate a packing list, give the trip a name, and choose <strong>Save Current Trip</strong>. It will show up here on every device you sign in to.</p>
+      </div>
+    ` : `
+      <div class="saved-trip-empty">
+        <h3>No saved trips yet</h3>
+        <p>Plan a trip and build your packing list, then choose <strong>Save Current Trip</strong>. You'll sign in once, and your trips will be ready on any device.</p>
       </div>
     `;
     return;
@@ -1562,7 +1592,7 @@ function renderSavedTrips() {
         </div>
 
         <div class="mini-progress-track" aria-hidden="true">
-          <div class="mini-progress-fill" style="width:${stats.percent}%"></div>
+          <div class="mini-progress-fill" data-percent="${stats.percent}"></div>
         </div>
 
         <div class="saved-trip-actions">
@@ -1625,6 +1655,9 @@ function renderSavedTrips() {
       <div class="saved-trips-grid">${pastMarkup}</div>
     </div>
   `;
+  savedTripsList.querySelectorAll(".mini-progress-fill[data-percent]").forEach((bar) => {
+    bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.percent) || 0))}%`;
+  });
 
   savedTripsList.querySelectorAll(".open-saved-trip").forEach((button) => {
     button.addEventListener("click", () => {
@@ -1767,6 +1800,18 @@ function renderSavedTrips() {
 }
 
 saveTripBtn.addEventListener("click", () => {
+  if (window.CampAccount && !window.CampAccount.isSignedIn()) {
+    currentPlannerSettings = { ...(currentPlannerSettings || {}), ...collectPlannerSettings() };
+    saveCurrentState();
+    const draftName = (currentPlannerSettings.tripName || "").trim();
+    window.CampAccount.requireSignIn({
+      reason: "save",
+      tripName: draftName,
+      action: { type: "save-trip", reason: "save", tripName: draftName }
+    });
+    return;
+  }
+
   currentPlannerSettings = {
     ...(currentPlannerSettings || {}),
     ...collectPlannerSettings()
@@ -1836,6 +1881,21 @@ saveTripBtn.addEventListener("click", () => {
 if (importSharedTrip) {
   importSharedTrip.addEventListener("click", () => {
     if (!pendingSharedTrip) return;
+    if (window.CampAccount && !window.CampAccount.isSignedIn()) {
+      closeSiteModal(sharedTripModal);
+      window.CampAccount.requireSignIn({
+        reason: "import",
+        action: { type: "import-shared", reason: "import", trip: cloneData(pendingSharedTrip) }
+      });
+      return;
+    }
+    saveSharedTripToAccount();
+  });
+}
+
+function saveSharedTripToAccount() {
+  {
+    if (!pendingSharedTrip) return;
 
     const trips = loadSavedTrips();
     const now = Date.now();
@@ -1876,7 +1936,7 @@ if (importSharedTrip) {
     trackEvent("import_shared_trip");
     saveTripStatus.textContent = `Shared trip "${importedTrip.name}" saved.`;
     showChecklistSection();
-  });
+  }
 }
 
 [dismissSharedTrip, closeSharedTripModal].forEach((button) => {
@@ -2945,7 +3005,10 @@ document.getElementById("exportTripBackup").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url),10000);
   status.textContent = `Backup download started for ${backup.trips.length} trip${backup.trips.length === 1 ? "" : "s"}. Keep the file to restore your plans later.`;
 });
-document.getElementById("restoreTripBackup").addEventListener("click", () => document.getElementById("tripBackupFile").click());
+document.getElementById("restoreTripBackup").addEventListener("click", () => {
+  if (window.CampAccount && !window.CampAccount.requireSignIn({ reason: "restore" })) return;
+  document.getElementById("tripBackupFile").click();
+});
 document.getElementById("tripBackupFile").addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
@@ -3052,3 +3115,22 @@ document.addEventListener("click", event => {
   const section = document.getElementById(link.hash.slice(1));
   if (section) requestAnimationFrame(() => animateSectionArrival(section));
 });
+
+
+// Bridge used by accounts.js: refresh after sync, and finish what a visitor started before signing in.
+window.CampApp = {
+  onTripsChanged() {
+    renderSavedTrips();
+    updateTripSummary();
+  },
+  resume(action) {
+    if (!action || !window.CampAccount || !window.CampAccount.isSignedIn()) return;
+    if (action.type === "save-trip") {
+      showChecklistSection();
+      saveTripBtn.click();
+    } else if (action.type === "import-shared" && action.trip) {
+      pendingSharedTrip = action.trip;
+      saveSharedTripToAccount();
+    }
+  }
+};
