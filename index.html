@@ -801,32 +801,43 @@
         <button class="account-icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>
       <div class="account-sheet-body">
-        <div class="account-identity">
-          <span class="account-avatar account-avatar-lg" id="accountPanelAvatar" aria-hidden="true"></span>
-          <div>
+        <div class="acct-head">
+          <span class="account-avatar acct-avatar" id="accountPanelAvatar" aria-hidden="true"></span>
+          <div class="acct-who">
             <h2 id="accountPanelName">Account</h2>
             <p id="accountPanelEmail" hidden></p>
+            <p class="acct-since" id="accountSince" hidden></p>
           </div>
         </div>
-        <p class="account-sync-status" id="accountPanelStatus" role="status"></p>
 
-        <div class="account-next" id="accountNext">
-          <span class="account-next-label">Next up</span>
-          <strong id="accountNextTrip"></strong>
-          <span id="accountNextWhen"></span>
+        <div class="acct-body" id="accountBodyTrips">
+          <div class="acct-next" id="accountNext">
+            <div class="acct-cal" aria-hidden="true"><span id="accountNextMonth"></span><strong id="accountNextDay"></strong></div>
+            <div class="acct-next-text">
+              <span class="acct-eyebrowless">Next up</span>
+              <strong id="accountNextTrip"></strong>
+              <span id="accountNextWhen"></span>
+            </div>
+          </div>
+          <dl class="acct-stats" aria-label="Your camping stats">
+            <div class="acct-stat"><dt>Saved</dt><dd id="accountStatSaved">0</dd></div>
+            <div class="acct-stat"><dt>Completed</dt><dd id="accountStatDone">0</dd></div>
+            <div class="acct-stat"><dt>Packed</dt><dd id="accountStatPacked">0</dd></div>
+            <div class="acct-stat"><dt>Days out</dt><dd id="accountStatDays">0</dd></div>
+          </dl>
         </div>
 
-        <div class="account-stats" aria-label="Your camping stats">
-          <div class="account-stat"><span class="account-stat-value" id="accountStatSaved">0</span><span class="account-stat-label">Trips saved</span></div>
-          <div class="account-stat"><span class="account-stat-value" id="accountStatDone">0</span><span class="account-stat-label">Trips completed</span></div>
-          <div class="account-stat"><span class="account-stat-value" id="accountStatPacked">0</span><span class="account-stat-label">Items packed</span></div>
-          <div class="account-stat"><span class="account-stat-value" id="accountStatDays">0</span><span class="account-stat-label">Days outdoors</span></div>
+        <div class="acct-empty" id="accountBodyEmpty" hidden>
+          <span class="acct-empty-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></span>
+          <strong>No trips yet</strong>
+          <p>Plan a trip and save it. It shows up here with a countdown to the day you leave.</p>
         </div>
-        <p class="account-since" id="accountSince" hidden></p>
 
         <button class="btn primary account-wide-btn" id="accountReauth" type="button" hidden>Sign in again</button>
-        <button class="btn primary account-wide-btn" id="accountViewTrips" type="button">View my trips</button>
-        <div class="account-signout-row">
+        <button class="btn primary account-wide-btn acct-cta" id="accountViewTrips" type="button">View my trips</button>
+
+        <div class="acct-foot">
+          <p class="account-sync-status" id="accountPanelStatus" role="status"></p>
           <button class="account-link-btn account-signout-link" id="accountSignOut" type="button"><span class="btn-label">Sign out</span></button>
         </div>
       </div>
@@ -1037,7 +1048,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-iwLgKesb4FYx+ZOUVbO1aSIAkAe0SXAcPSC8NYlLaKPZX9/yir5lG1AKujjsV90A"></script>
+  <script src="accounts.js?v=2" integrity="sha384-add8tBKmD6XGYzyWXwpHcqR43kx1Fy9r6xZ7vbK5QQmYvv0qN+VDFIK7LiaXK5GX"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>

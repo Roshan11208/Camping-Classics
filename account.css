@@ -803,13 +803,14 @@ html[data-theme="dark"] .account-progress li.is-done span { color: #10241b; }
   height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--alt);
-  color: var(--text);
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
   cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
 }
 .account-icon-btn:hover,
-.account-icon-btn[aria-expanded="true"] { filter: brightness(.95); background: var(--border); }
+.account-icon-btn[aria-expanded="true"] { background: var(--alt); color: var(--text); }
 .account-icon-btn:focus-visible,
 .account-menu-item:focus-visible { outline: 3px solid #bb882c; outline-offset: 2px; }
 .account-more { position: relative; }
@@ -850,38 +851,91 @@ html[data-theme="dark"] .account-progress li.is-done span { color: #10241b; }
 .account-menu-item.is-danger svg { color: var(--acct-danger); }
 .account-menu-item.is-danger { margin-top: 2px; border-top: 1px solid var(--border); border-radius: 0 0 9px 9px; padding-top: 12px; }
 
-.account-panel .account-identity { padding-right: 84px; }
-.account-panel .account-sync-status { margin: 12px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
 
-.account-next {
+/* Header */
+.account-panel .account-sheet-body { padding: 24px 24px 18px; }
+.acct-head { display: flex; align-items: center; gap: 14px; padding-right: 76px; }
+.acct-avatar { width: 46px; height: 46px; font-size: .9rem; }
+.acct-who { min-width: 0; }
+.acct-who h2 { margin: 0; font-size: 1.12rem; line-height: 1.25; letter-spacing: -.02em; }
+.acct-who p { margin: 1px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-who .acct-since { color: #9a7a3c; font-weight: 600; font-size: .78rem; margin-top: 3px; }
+html[data-theme="dark"] .acct-who .acct-since { color: var(--acct-ember); }
+
+.acct-body,
+.acct-empty { margin-top: 20px; border-top: 1px solid var(--border); }
+.acct-body[hidden],
+.acct-empty[hidden] { display: none; }
+
+/* Next trip: a calendar tile and one line of text */
+.acct-next { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
+.acct-cal {
   display: grid;
-  gap: 2px;
-  margin: 16px 0 10px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #163e32, #0f2e24);
-  color: #e0e9df;
+  flex: none;
+  width: 52px;
+  overflow: hidden;
+  border: 1px solid #e6d3a8;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
 }
-.account-next-label { color: var(--acct-ember); font-size: .78rem; font-weight: 700; }
-.account-next strong { color: #fffdf4; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
-.account-next span:last-child { font-size: .88rem; }
-.account-next[data-state="empty"] strong { font-size: 1rem; }
+.acct-cal span {
+  min-height: 18px;
+  padding: 2px 0;
+  background: var(--acct-ember);
+  color: var(--acct-forest);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.acct-cal strong { padding: 4px 0 6px; color: var(--text); font-size: 1.35rem; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.acct-next[data-state="nodate"] .acct-cal { border-style: dashed; border-color: var(--border); }
+.acct-next[data-state="nodate"] .acct-cal span { background: var(--alt); }
+.acct-next[data-state="nodate"] .acct-cal strong { color: var(--muted); }
+html[data-theme="dark"] .acct-cal { border-color: #6b5a33; }
+.acct-next-text { display: grid; min-width: 0; }
+.acct-eyebrowless { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.acct-next-text strong { overflow: hidden; color: var(--text); font-size: 1rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.acct-next-text span:last-child { color: var(--primary); font-size: .86rem; font-weight: 600; }
+.acct-next[data-state="nodate"] .acct-next-text span:last-child { color: var(--muted); font-weight: 500; }
 
-.account-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.account-stat {
+/* Stats: one row, hairline dividers, no boxes */
+.acct-stats {
   display: grid;
-  gap: 2px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--bg);
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
-.account-stat-value { color: var(--text); font-size: 1.45rem; font-weight: 750; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.account-stat-label { color: var(--muted); font-size: .8rem; font-weight: 600; }
-.account-since { margin: 12px 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
+.acct-stat { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; padding: 0 4px; }
+.acct-stat + .acct-stat { border-left: 1px solid var(--border); }
+.acct-stat dd { margin: 0; color: var(--text); font-size: 1.3rem; font-weight: 750; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.acct-stat dt { color: var(--muted); font-size: .74rem; font-weight: 600; white-space: nowrap; }
 
-.account-panel #accountViewTrips,
-.account-panel #accountReauth { margin-top: 16px; }
-.account-signout-row { margin-top: 6px; text-align: center; }
-.account-signout-link { color: var(--muted); font-size: .9rem; }
+/* No trips yet */
+.acct-empty { display: grid; justify-items: center; gap: 4px; padding: 22px 8px 4px; text-align: center; }
+.acct-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--alt);
+  color: var(--primary);
+}
+.acct-empty strong { color: var(--text); font-size: 1rem; }
+.acct-empty p { max-width: 30ch; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+
+.account-panel .acct-cta,
+.account-panel #accountReauth { margin-top: 18px; }
+
+/* Footer: sync status and sign out on one quiet line */
+.acct-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.acct-foot .account-sync-status { margin: 0; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.acct-foot .account-sync-status::before { width: 7px; height: 7px; }
+.account-signout-link { padding: 6px 8px; color: var(--muted); font-size: .86rem; font-weight: 600; }
 .account-signout-link:hover { color: var(--text); }
+
