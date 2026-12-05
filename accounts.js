@@ -5,8 +5,7 @@
 
   const SUPABASE_URL = "https://rrxbohzpnersqjuvyqfr.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gVhAuxwlgveqY1KomyWJ2g_XFpvnggs";
-  // Turn on once custom SMTP is configured in Supabase (Authentication > Emails > SMTP settings).
-  const EMAIL_SIGN_IN = false;
+  const MIN_PASSWORD = 8;
 
   const DEVICE_TRIPS_KEY = "camping-classics-saved-trips-v15";
   const SESSION_KEY = "camping-classics-session-v1";
@@ -64,16 +63,20 @@
     return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
 
-  async function authFetch(path, body) {
+  async function authFetch(path, body, options) {
+    const opts = options || {};
+    const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+    if (opts.token) headers.Authorization = "Bearer " + opts.token;
     const response = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      method: opts.method || "POST",
+      headers,
       body: JSON.stringify(body || {})
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       const error = new Error(data.msg || data.error_description || data.message || "Request failed");
       error.status = response.status;
+      error.code = data.error_code || data.code || data.error || "";
       throw error;
     }
     return data;
@@ -291,11 +294,33 @@
     }
   }
 
-  async function sendEmailCode(email) {
-    await authFetch("otp", { email, create_user: true });
+  /* Email + password. New accounts confirm their address with a 6-digit code. */
+  async function signUpWithPassword(email, password) {
+    const data = await authFetch("signup", { email, password });
+    // An already-registered address comes back as a user with no identities and no session.
+    const user = data.user || data;
+    if (user && Array.isArray(user.identities) && user.identities.length === 0) {
+      const error = new Error("exists"); error.code = "user_already_exists"; throw error;
+    }
+    if (data.access_token) { storeSession(data); return { signedIn: true }; }
+    return { signedIn: false };
   }
-  async function verifyEmailCode(email, token) {
-    storeSession(await authFetch("verify", { type: "email", email, token }));
+  async function signInWithPassword(email, password) {
+    storeSession(await authFetch("token?grant_type=password", { email, password }));
+  }
+  async function verifySignupCode(email, token) {
+    storeSession(await authFetch("verify", { type: "signup", email, token }));
+  }
+  async function resendSignupCode(email) {
+    await authFetch("resend", { type: "signup", email });
+  }
+  async function sendResetCode(email) {
+    await authFetch("recover", { email });
+  }
+  async function resetPassword(email, token, password) {
+    const data = await authFetch("verify", { type: "recovery", email, token });
+    await authFetch("user", { password }, { method: "PUT", token: data.access_token });
+    storeSession(data);
   }
 
   async function afterSignIn() {
@@ -371,7 +396,7 @@
   }
 
   const api = {
-    emailEnabled: EMAIL_SIGN_IN,
+    minPassword: MIN_PASSWORD,
     state() {
       return {
         signedIn: Boolean(session),
@@ -397,7 +422,7 @@
     sync() { return pull(); },
     signOut,
     deleteAccount,
-    _internal: { startGoogle, sendEmailCode, verifyEmailCode, afterSignIn, PENDING_ACTION_KEY, IMPORT_DISMISSED_PREFIX, FLASH_KEY, writeJSON, readJSON }
+    _internal: { startGoogle, afterSignIn, PENDING_ACTION_KEY, IMPORT_DISMISSED_PREFIX, FLASH_KEY, writeJSON, readJSON }
   };
   window.CampAccount = api;
 
@@ -468,48 +493,93 @@
     }
 
     /* Sign-in sheet */
+    let pendingEmail = "";
+    let baseCopy = { title: "", lede: "" };
+
+    const STEP_COPY = {
+      verify: () => ({ title: "Check your email",
+        lede: "We sent a 6-digit code to " + pendingEmail + ". It can take a minute to arrive; check spam if you don't see it." }),
+      forgot: () => ({ title: "Reset your password", lede: "Enter the email for your account and we'll send you a 6-digit code." }),
+      reset: () => ({ title: "Choose a new password", lede: "Enter the code we sent to " + pendingEmail + " and a new password." })
+    };
+
     function setStep(step) {
       signInDialog.dataset.step = step;
-      const focusTarget = step === "code" ? $("#accountCode") : step === "email" ? $("#accountEmail") : $("#accountGoogle");
-      if (focusTarget) setTimeout(() => focusTarget.focus(), 30);
+      const copy = step === "start" ? startCopy() : STEP_COPY[step]();
+      $("#accountSignInTitle").textContent = copy.title;
+      $("#accountSignInLede").textContent = copy.lede;
+      const focusTarget = {
+        start: signInDialog.dataset.mode === "signup" ? "#accountEmail" : "#accountGoogle",
+        verify: "#accountCode", forgot: "#accountForgotEmail", reset: "#accountResetCode"
+      }[step];
+      setTimeout(() => { const el = $(focusTarget); if (el) el.focus(); }, 30);
     }
+
+    function startCopy() {
+      if (signInDialog.dataset.mode === "signup") {
+        const name = (signInOptions.tripName || "").trim();
+        return {
+          title: signInOptions.reason === "save" && name ? "Create an account to save " + name : "Create your account",
+          lede: "Save trips to your account and open them on any device."
+        };
+      }
+      return baseCopy;
+    }
+
+    function setMode(mode) {
+      signInDialog.dataset.mode = mode;
+      const signup = mode === "signup";
+      $("#accountPassword").setAttribute("autocomplete", signup ? "new-password" : "current-password");
+      $("#accountPasswordSubmit .btn-label").textContent = signup ? "Create account" : "Sign in";
+      $("#accountSwitchText").textContent = signup ? "Already have an account?" : "New to Camping Classics?";
+      $("#accountSwitchMode").textContent = signup ? "Sign in" : "Create an account";
+      setError(""); setNotice("");
+      setStep("start");
+    }
+
     function setError(message) {
       const el = $("#accountSignInError");
+      el.textContent = message || "";
+      el.hidden = !message;
+      if (message) setNotice("");
+    }
+    function setNotice(message) {
+      const el = $("#accountSignInNotice");
       el.textContent = message || "";
       el.hidden = !message;
     }
     function setBusy(button, busy, label) {
       button.disabled = busy;
       button.classList.toggle("is-busy", busy);
-      if (label) button.querySelector(".btn-label").textContent = label;
+      const labelEl = button.querySelector(".btn-label");
+      if (label && labelEl) labelEl.textContent = label;
+    }
+    async function withBusy(button, busyLabel, task) {
+      const labelEl = button.querySelector(".btn-label");
+      const label = labelEl ? labelEl.textContent : null;
+      setBusy(button, true, busyLabel);
+      try { return await task(); }
+      finally { setBusy(button, false, label); }
     }
 
     function openSignIn(options) {
       signInOptions = options || {};
       const name = (signInOptions.tripName || "").trim();
-      const title = $("#accountSignInTitle");
-      const lede = $("#accountSignInLede");
-      if (signInOptions.reason === "save" && name) {
-        title.textContent = "Sign in to save " + name;
-        lede.textContent = "Your trip stays in your account, so it's on every device you sign in to.";
-      } else if (signInOptions.reason === "save") {
-        title.textContent = "Sign in to save this trip";
-        lede.textContent = "Your trip stays in your account, so it's on every device you sign in to.";
+      if (signInOptions.reason === "save") {
+        baseCopy = { title: name ? "Sign in to save " + name : "Sign in to save this trip",
+          lede: "Your trip stays in your account, so it's on every device you sign in to." };
       } else if (signInOptions.reason === "import") {
-        title.textContent = "Sign in to save this shared trip";
-        lede.textContent = "We'll add it to your trips as soon as you're signed in.";
+        baseCopy = { title: "Sign in to save this shared trip", lede: "We'll add it to your trips as soon as you're signed in." };
       } else if (signInOptions.reason === "restore") {
-        title.textContent = "Sign in to restore trips";
-        lede.textContent = "Restored trips go into your account so they sync across devices.";
+        baseCopy = { title: "Sign in to restore trips", lede: "Restored trips go into your account so they sync across devices." };
       } else if (signInOptions.reason === "expired") {
-        title.textContent = "Sign in again";
-        lede.textContent = "Your session ended. Trips on this device are safe and sync once you're back in.";
+        baseCopy = { title: "Sign in again", lede: "Your session ended. Trips on this device are safe and sync once you're back in." };
       } else {
-        title.textContent = "Sign in to Camping Classics";
-        lede.textContent = "Save trips to your account and open them on any device.";
+        baseCopy = { title: "Sign in to Camping Classics", lede: "Save trips to your account and open them on any device." };
       }
-      setError("");
-      setStep("start");
+      $("#accountPassword").value = "";
+      setError(""); setNotice("");
+      setMode(signInOptions.mode === "signup" ? "signup" : "signin");
       openDialog(signInDialog);
     }
 
@@ -521,14 +591,16 @@
       }
     }
 
-    async function finishSignIn() {
+    async function finishSignIn(message) {
       closeDialog(signInDialog);
       const pendingAction = signInOptions.action;
       rememberAction();
       signInOptions = {};
-      if (!pendingAction) toast("Signed in as " + (session.user.email || "your account") + ".");
+      if (!pendingAction) toast(message || "Signed in as " + (session.user.email || "your account") + ".");
       await afterSignIn();
     }
+
+    function validEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
 
     /* Account panel */
     function openAccount() {
@@ -638,9 +710,18 @@
     }
 
     function friendlyAuthError(error) {
-      if (error && error.status === 429) return "Too many tries. Wait a minute, then try again.";
-      if (error instanceof TypeError) return "You're offline. Connect to the internet to sign in.";
-      return (error && error.message) || "Something went wrong. Try again.";
+      const code = (error && error.code) || "";
+      const msg = ((error && error.message) || "").toLowerCase();
+      if (error instanceof TypeError) return "You're offline. Connect to the internet and try again.";
+      if (error && error.status === 429 || code === "over_email_send_rate_limit" || code === "over_request_rate_limit")
+        return "Too many tries. Wait a minute, then try again.";
+      if (code === "invalid_credentials" || msg.includes("invalid login credentials")) return "That email and password don't match. Check them, or reset your password.";
+      if (code === "user_already_exists" || msg.includes("already registered")) return "An account with this email already exists. Sign in instead.";
+      if (code === "weak_password" || msg.includes("password should")) return "Choose a stronger password with at least " + MIN_PASSWORD + " characters.";
+      if (code === "otp_expired" || msg.includes("expired") || msg.includes("invalid")) return "That code didn't work or has expired. Check it, or send a new one.";
+      if (code === "email_address_invalid" || msg.includes("email address")) return "Enter a valid email address.";
+      if (code === "signup_disabled") return "New sign-ups are paused right now. Try again later.";
+      return "Something went wrong. Try again in a moment.";
     }
 
     function init() {
@@ -650,7 +731,6 @@
       toastEl = $("#accountToast");
       if (!signInDialog) return;
       [signInDialog, accountDialog, confirmDialog].forEach(wireDialog);
-      signInDialog.classList.toggle("has-email", EMAIL_SIGN_IN);
 
       $("#accountButton").addEventListener("click", openAccount);
       $("#accountTripsNoteAction").addEventListener("click", () => openSignIn({ reason: api.state().expired ? "expired" : "" }));
@@ -663,47 +743,122 @@
         catch (e) { setBusy($("#accountGoogle"), false, "Continue with Google"); setError("Couldn't open Google sign-in. Try again."); }
       });
 
-      if (EMAIL_SIGN_IN) {
-        $("#accountUseEmail").addEventListener("click", () => { setError(""); setStep("email"); });
-        $("#accountBack").addEventListener("click", () => { setError(""); setStep("start"); });
-        $("#accountEmailForm").addEventListener("submit", async event => {
-          event.preventDefault();
-          const email = $("#accountEmail").value.trim();
-          const button = $("#accountSendCode");
-          setError("");
-          setBusy(button, true, "Sending…");
-          try {
-            await sendEmailCode(email);
-            $("#accountCodeEmail").textContent = email;
+      $("#accountSwitchMode").addEventListener("click", () => {
+        setMode(signInDialog.dataset.mode === "signup" ? "signin" : "signup");
+      });
+      signInDialog.querySelectorAll("[data-step-back]").forEach(btn => btn.addEventListener("click", () => {
+        setError(""); setNotice(""); setStep("start");
+      }));
+      signInDialog.querySelectorAll("[data-reveal]").forEach(btn => btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.reveal);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(show));
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        input.focus();
+      }));
+      signInDialog.querySelectorAll(".account-code-input").forEach(input => input.addEventListener("input", () => {
+        const digits = input.value.replace(/\D/g, "").slice(0, 6);
+        input.value = digits;
+        if (digits.length === 6 && input.id === "accountCode") $("#accountVerifyForm").requestSubmit();
+      }));
+
+      $("#accountPasswordForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const email = $("#accountEmail").value.trim().toLowerCase();
+        const password = $("#accountPassword").value;
+        const signup = signInDialog.dataset.mode === "signup";
+        if (!validEmail(email)) { setError("Enter a valid email address."); $("#accountEmail").focus(); return; }
+        if (!password) { setError("Enter your password."); $("#accountPassword").focus(); return; }
+        if (signup && password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your password."); $("#accountPassword").focus(); return; }
+        setError("");
+        const button = $("#accountPasswordSubmit");
+        try {
+          await withBusy(button, signup ? "Creating account…" : "Signing in…", async () => {
+            if (signup) {
+              const result = await signUpWithPassword(email, password);
+              if (result.signedIn) { await finishSignIn("Account created. Welcome to Camping Classics."); return; }
+              pendingEmail = email;
+              $("#accountCode").value = "";
+              setStep("verify");
+            } else {
+              await signInWithPassword(email, password);
+              await finishSignIn();
+            }
+          });
+        } catch (error) {
+          if (!signup && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) {
+            pendingEmail = email;
+            try { await resendSignupCode(email); } catch (_) {}
             $("#accountCode").value = "";
-            setStep("code");
-          } catch (error) { setError(friendlyAuthError(error)); }
-          finally { setBusy(button, false, "Email me a code"); }
-        });
-        $("#accountCodeForm").addEventListener("submit", async event => {
-          event.preventDefault();
-          const code = $("#accountCode").value.replace(/\D/g, "");
-          const button = $("#accountVerify");
-          if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
-          setError("");
-          setBusy(button, true, "Checking…");
-          try {
-            await verifyEmailCode($("#accountEmail").value.trim(), code);
-            await finishSignIn();
-          } catch (error) {
-            setError(error && (error.status === 403 || error.status === 400) ? "That code didn't work. Check it, or send a new one." : friendlyAuthError(error));
-          } finally { setBusy(button, false, "Sign in"); }
-        });
-        $("#accountCode").addEventListener("input", event => {
-          const digits = event.target.value.replace(/\D/g, "").slice(0, 6);
-          event.target.value = digits;
-          if (digits.length === 6) $("#accountCodeForm").requestSubmit();
-        });
-        $("#accountResend").addEventListener("click", async () => {
-          try { await sendEmailCode($("#accountEmail").value.trim()); toast("New code sent."); }
-          catch (error) { setError(friendlyAuthError(error)); }
-        });
-      }
+            setStep("verify");
+            setNotice("Confirm your email first. We sent a new code.");
+            return;
+          }
+          if (signup && error.code === "user_already_exists") {
+            setMode("signin");
+            $("#accountEmail").value = email;
+            setError(friendlyAuthError(error));
+            return;
+          }
+          setError(friendlyAuthError(error));
+        }
+      });
+
+      $("#accountVerifyForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const code = $("#accountCode").value.replace(/\D/g, "");
+        if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
+        setError("");
+        try {
+          await withBusy($("#accountVerify"), "Checking…", async () => {
+            await verifySignupCode(pendingEmail, code);
+            await finishSignIn("Email confirmed. Welcome to Camping Classics.");
+          });
+        } catch (error) { setError(friendlyAuthError(error)); $("#accountCode").select(); }
+      });
+
+      $("#accountResend").addEventListener("click", async () => {
+        try {
+          await withBusy($("#accountResend"), null, () => resendSignupCode(pendingEmail));
+          setError(""); setNotice("New code sent to " + pendingEmail + ".");
+        } catch (error) { setError(friendlyAuthError(error)); }
+      });
+
+      $("#accountForgot").addEventListener("click", () => {
+        $("#accountForgotEmail").value = $("#accountEmail").value.trim();
+        setError(""); setNotice("");
+        setStep("forgot");
+      });
+
+      $("#accountForgotForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const email = $("#accountForgotEmail").value.trim().toLowerCase();
+        if (!validEmail(email)) { setError("Enter a valid email address."); return; }
+        setError("");
+        try {
+          await withBusy($("#accountForgotSubmit"), "Sending…", () => sendResetCode(email));
+          pendingEmail = email;
+          $("#accountResetCode").value = ""; $("#accountNewPassword").value = "";
+          setStep("reset");
+          setNotice("If there's an account for " + email + ", a code is on its way.");
+        } catch (error) { setError(friendlyAuthError(error)); }
+      });
+
+      $("#accountResetForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const code = $("#accountResetCode").value.replace(/\D/g, "");
+        const password = $("#accountNewPassword").value;
+        if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
+        if (password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your new password."); return; }
+        setError("");
+        try {
+          await withBusy($("#accountResetSubmit"), "Saving…", async () => {
+            await resetPassword(pendingEmail, code, password);
+            await finishSignIn("Password updated. You're signed in.");
+          });
+        } catch (error) { setError(friendlyAuthError(error)); }
+      });
 
       $("#accountReauth").addEventListener("click", () => { closeDialog(accountDialog); openSignIn({ reason: "expired" }); });
 

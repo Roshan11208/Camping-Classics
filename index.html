@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-accounts-1">
+<html lang="en" data-release="camping-classics-accounts-2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="theme-color" content="#163e32" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=1"></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=2"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
@@ -681,36 +681,67 @@
 
 
 
-  <dialog class="account-dialog account-signin" id="accountSignIn" aria-labelledby="accountSignInTitle" aria-describedby="accountSignInLede" data-step="start">
+  <dialog class="account-dialog account-signin" id="accountSignIn" aria-labelledby="accountSignInTitle" aria-describedby="accountSignInLede" data-step="start" data-mode="signin">
     <div class="account-sheet">
-      <div class="account-sheet-photo" aria-hidden="true"><img src="assets/camp-night.jpg" width="1280" height="1920" alt="" decoding="async" loading="lazy"></div>
       <button class="account-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <div class="account-sheet-body">
+        <div class="account-brand" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></div>
         <h2 id="accountSignInTitle">Sign in to Camping Classics</h2>
         <p class="account-lede" id="accountSignInLede">Save trips to your account and open them on any device.</p>
         <p class="account-error" id="accountSignInError" role="alert" hidden></p>
+        <p class="account-notice" id="accountSignInNotice" role="status" hidden></p>
 
         <div class="account-step" data-for="start">
           <button class="account-google" id="accountGoogle" type="button"><svg class="google-mark" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="btn-label">Continue with Google</span></button>
-          <button class="account-link-btn account-email-only" id="accountUseEmail" type="button">Use email instead</button>
+          <div class="account-divider"><span>or use email</span></div>
+          <form class="account-form" id="accountPasswordForm" novalidate>
+            <label class="account-field-label" for="accountEmail">Email</label>
+            <input class="account-input" id="accountEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+            <div class="account-label-row">
+              <label class="account-field-label" for="accountPassword">Password</label>
+              <button class="account-link-btn account-signin-only" id="accountForgot" type="button">Forgot password?</button>
+            </div>
+            <div class="account-password">
+              <input class="account-input" id="accountPassword" type="password" autocomplete="current-password" required>
+              <button class="account-reveal" type="button" data-reveal="accountPassword" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+            </div>
+            <p class="account-hint account-signup-only" id="accountPasswordHint">Use at least 8 characters.</p>
+            <button class="btn primary account-wide-btn" id="accountPasswordSubmit" type="submit"><span class="btn-label">Sign in</span></button>
+          </form>
+          <p class="account-switch"><span id="accountSwitchText">New to Camping Classics?</span> <button class="account-link-btn" id="accountSwitchMode" type="button">Create an account</button></p>
         </div>
 
-        <form class="account-step account-email-only" data-for="email" id="accountEmailForm" novalidate>
-          <label class="account-field-label" for="accountEmail">Email</label>
-          <input class="account-input" id="accountEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-          <button class="btn primary account-wide-btn" id="accountSendCode" type="submit"><span class="btn-label">Email me a code</span></button>
-          <button class="account-link-btn" id="accountBack" type="button">Back</button>
+        <form class="account-step account-form" data-for="verify" id="accountVerifyForm" novalidate>
+          <label class="account-field-label" for="accountCode">6-digit code</label>
+          <input class="account-input account-code-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+          <button class="btn primary account-wide-btn" id="accountVerify" type="submit"><span class="btn-label">Verify and sign in</span></button>
+          <div class="account-row-links">
+            <button class="account-link-btn" id="accountResend" type="button">Send a new code</button>
+            <button class="account-link-btn" type="button" data-step-back>Use a different email</button>
+          </div>
         </form>
 
-        <form class="account-step account-email-only" data-for="code" id="accountCodeForm" novalidate>
-          <p class="account-code-note">Enter the 6-digit code we sent to <strong id="accountCodeEmail"></strong>.</p>
-          <label class="account-field-label" for="accountCode">Code</label>
-          <input class="account-input account-code-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="000000">
-          <button class="btn primary account-wide-btn" id="accountVerify" type="submit"><span class="btn-label">Sign in</span></button>
-          <button class="account-link-btn" id="accountResend" type="button">Send a new code</button>
+        <form class="account-step account-form" data-for="forgot" id="accountForgotForm" novalidate>
+          <label class="account-field-label" for="accountForgotEmail">Email</label>
+          <input class="account-input" id="accountForgotEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+          <button class="btn primary account-wide-btn" id="accountForgotSubmit" type="submit"><span class="btn-label">Email me a code</span></button>
+          <button class="account-link-btn" type="button" data-step-back>Back to sign in</button>
         </form>
 
-        <p class="account-fine">By continuing, you confirm you're 13 or older and agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Your email is used only to sign you in.</p>
+        <form class="account-step account-form" data-for="reset" id="accountResetForm" novalidate>
+          <label class="account-field-label" for="accountResetCode">6-digit code</label>
+          <input class="account-input account-code-input" id="accountResetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+          <label class="account-field-label" for="accountNewPassword">New password</label>
+          <div class="account-password">
+            <input class="account-input" id="accountNewPassword" type="password" autocomplete="new-password" required>
+            <button class="account-reveal" type="button" data-reveal="accountNewPassword" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+          </div>
+          <p class="account-hint">Use at least 8 characters.</p>
+          <button class="btn primary account-wide-btn" id="accountResetSubmit" type="submit"><span class="btn-label">Save password and sign in</span></button>
+          <button class="account-link-btn" type="button" data-step-back>Back to sign in</button>
+        </form>
+
+        <p class="account-fine">By continuing, you confirm you're 13 or older and agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
       </div>
     </div>
   </dialog>
@@ -943,7 +974,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=1" integrity="sha384-odsLnnXkVArT2EFzuDmg/n9hM5FxiKT+HGhCLJVBUZ17ZczGElISRxu8vHKMEfpM"></script>
+  <script src="accounts.js?v=2" integrity="sha384-ZL+tRnpEqoT0Qb7UaS2zTLpmtW5JBVaXkO7v1og/63YqUu/ylFqzVzygA3ISLl8K"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
