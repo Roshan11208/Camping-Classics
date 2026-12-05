@@ -505,25 +505,25 @@
 
     function setStep(step) {
       signInDialog.dataset.step = step;
-      const copy = step === "start" ? startCopy() : STEP_COPY[step]();
+      const copy = step === "start" ? baseCopy : step === "email" ? emailCopy() : STEP_COPY[step]();
       $("#accountSignInTitle").textContent = copy.title;
       $("#accountSignInLede").textContent = copy.lede;
       const focusTarget = {
-        start: signInDialog.dataset.mode === "signup" ? "#accountEmail" : "#accountGoogle",
+        start: "#accountGoogle", email: "#accountEmail",
         verify: "#accountCode", forgot: "#accountForgotEmail", reset: "#accountResetCode"
       }[step];
       setTimeout(() => { const el = $(focusTarget); if (el) el.focus(); }, 30);
     }
 
-    function startCopy() {
+    function emailCopy() {
       if (signInDialog.dataset.mode === "signup") {
         const name = (signInOptions.tripName || "").trim();
         return {
-          title: signInOptions.reason === "save" && name ? "Create an account to save " + name : "Create your account",
-          lede: "Save trips to your account and open them on any device."
+          title: signInOptions.reason === "save" && name ? "Create an account to save " + name : "Create your Camping Classics account",
+          lede: "New here? Set up an account to save trips and open them on any device."
         };
       }
-      return baseCopy;
+      return { title: "Sign in with email", lede: "Welcome back. Enter the email and password for your account." };
     }
 
     function setMode(mode) {
@@ -531,11 +531,11 @@
       const signup = mode === "signup";
       $("#accountPassword").setAttribute("autocomplete", signup ? "new-password" : "current-password");
       $("#accountPasswordSubmit .btn-label").textContent = signup ? "Create account" : "Sign in";
-      $("#accountSwitchText").textContent = signup ? "Already have an account?" : "New to Camping Classics?";
-      $("#accountSwitchMode").textContent = signup ? "Sign in" : "Create an account";
+      $("#accountTabSignin").setAttribute("aria-selected", String(!signup));
+      $("#accountTabSignup").setAttribute("aria-selected", String(signup));
       setError(""); setNotice("");
       confirmPairs[0].reset();
-      setStep("start");
+      setStep("email");
     }
 
     function setError(message) {
@@ -685,7 +685,8 @@
       }
       $("#accountPassword").value = "";
       setError(""); setNotice("");
-      setMode(signInOptions.mode === "signup" ? "signup" : "signin");
+      if (signInOptions.mode === "signup") setMode("signup");
+      else { signInDialog.dataset.mode = "signin"; setStep("start"); }
       openDialog(signInDialog);
     }
 
@@ -827,6 +828,7 @@
       if (code === "otp_expired" || msg.includes("expired") || msg.includes("invalid")) return "That code didn't work or has expired. Check it, or send a new one.";
       if (code === "email_address_invalid" || msg.includes("email address")) return "Enter a valid email address.";
       if (code === "signup_disabled") return "New sign-ups are paused right now. Try again later.";
+      if (error && error.status >= 500) return "We couldn't send your code just now. Try again in a few minutes, or continue with Google.";
       return "Something went wrong. Try again in a moment.";
     }
 
@@ -849,11 +851,21 @@
         catch (e) { setBusy($("#accountGoogle"), false, "Continue with Google"); setError("Couldn't open Google sign-in. Try again."); }
       });
 
-      $("#accountSwitchMode").addEventListener("click", () => {
-        setMode(signInDialog.dataset.mode === "signup" ? "signin" : "signup");
+      $("#accountUseEmail").addEventListener("click", () => setMode(signInDialog.dataset.mode || "signin"));
+      [$("#accountTabSignin"), $("#accountTabSignup")].forEach(tab => {
+        tab.addEventListener("click", () => { if (signInDialog.dataset.mode !== tab.dataset.mode) setMode(tab.dataset.mode); });
+        tab.addEventListener("keydown", event => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          const next = tab.dataset.mode === "signin" ? "signup" : "signin";
+          setMode(next);
+          (next === "signup" ? $("#accountTabSignup") : $("#accountTabSignin")).focus();
+        });
       });
+      signInDialog.querySelectorAll("[data-step-to]").forEach(btn => btn.addEventListener("click", () => {
+        setError(""); setNotice(""); setStep(btn.dataset.stepTo);
+      }));
       signInDialog.querySelectorAll("[data-step-back]").forEach(btn => btn.addEventListener("click", () => {
-        setError(""); setNotice(""); setStep("start");
+        setError(""); setNotice(""); setStep("email");
       }));
       signInDialog.querySelectorAll("[data-reveal]").forEach(btn => btn.addEventListener("click", () => {
         const inputs = btn.dataset.reveal.split(" ").map(id => document.getElementById(id)).filter(Boolean);
