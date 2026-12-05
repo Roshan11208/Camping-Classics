@@ -703,9 +703,16 @@
             </div>
             <div class="account-password">
               <input class="account-input" id="accountPassword" type="password" autocomplete="current-password" required>
-              <button class="account-reveal" type="button" data-reveal="accountPassword" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+              <button class="account-reveal" type="button" data-reveal="accountPassword accountPasswordConfirm" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
             </div>
             <p class="account-hint account-signup-only" id="accountPasswordHint">Use at least 8 characters.</p>
+            <div class="account-confirm-field account-signup-only" id="accountConfirmWrap" inert>
+              <div class="account-confirm-inner">
+                <label class="account-field-label" for="accountPasswordConfirm">Confirm password</label>
+                <input class="account-input" id="accountPasswordConfirm" type="password" autocomplete="new-password">
+                <p class="account-match" id="accountConfirmMatch" aria-live="polite"></p>
+              </div>
+            </div>
             <button class="btn primary account-wide-btn" id="accountPasswordSubmit" type="submit"><span class="btn-label">Sign in</span></button>
           </form>
           <p class="account-switch"><span id="accountSwitchText">New to Camping Classics?</span> <button class="account-link-btn" id="accountSwitchMode" type="button">Create an account</button></p>
@@ -734,9 +741,16 @@
           <label class="account-field-label" for="accountNewPassword">New password</label>
           <div class="account-password">
             <input class="account-input" id="accountNewPassword" type="password" autocomplete="new-password" required>
-            <button class="account-reveal" type="button" data-reveal="accountNewPassword" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+            <button class="account-reveal" type="button" data-reveal="accountNewPassword accountNewPasswordConfirm" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
           </div>
           <p class="account-hint">Use at least 8 characters.</p>
+          <div class="account-confirm-field" id="accountResetConfirmWrap" inert>
+              <div class="account-confirm-inner">
+                <label class="account-field-label" for="accountNewPasswordConfirm">Confirm password</label>
+                <input class="account-input" id="accountNewPasswordConfirm" type="password" autocomplete="new-password">
+                <p class="account-match" id="accountResetConfirmMatch" aria-live="polite"></p>
+              </div>
+            </div>
           <button class="btn primary account-wide-btn" id="accountResetSubmit" type="submit"><span class="btn-label">Save password and sign in</span></button>
           <button class="account-link-btn" type="button" data-step-back>Back to sign in</button>
         </form>
@@ -974,7 +988,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-ZL+tRnpEqoT0Qb7UaS2zTLpmtW5JBVaXkO7v1og/63YqUu/ylFqzVzygA3ISLl8K"></script>
+  <script src="accounts.js?v=2" integrity="sha384-cWvMqWUbGjgjCzwO0wLyMVOhajtopeV5kLnMcpdgfBS4RDLpdAv4s9GJndEakoxC"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>

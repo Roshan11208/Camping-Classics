@@ -199,6 +199,7 @@ body.account-dialog-open { overflow: hidden; }
 @keyframes acct-slide-down { to { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
+  .account-confirm-field { transition: none; }
   .account-step { animation: none !important; }
   .account-dialog[open], .account-dialog.is-closing,
   .account-dialog[open]::backdrop, .account-dialog.is-closing::backdrop { animation: none; }
@@ -333,6 +334,24 @@ html[data-theme="dark"] .account-input:focus { box-shadow: 0 0 0 3px rgba(149, 2
 .account-reveal:focus-visible { outline: 3px solid #bb882c; outline-offset: 1px; }
 
 .account-hint { margin: 0; color: var(--muted); font-size: .82rem; }
+
+/* Confirm password: collapses to nothing until the first password is long enough */
+.account-confirm-field {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .28s var(--acct-ease), opacity .2s ease;
+}
+.account-confirm-field.is-shown { grid-template-rows: 1fr; opacity: 1; }
+.account-confirm-inner { display: grid; gap: 8px; min-height: 0; overflow: hidden; padding: 2px 3px; margin: 0 -3px; }
+.account-confirm-field.is-shown .account-confirm-inner { padding-top: 10px; }
+.account-signin[data-mode="signin"] .account-confirm-field.account-signup-only { display: none; }
+.account-match { min-height: 1.2em; margin: 0; font-size: .82rem; font-weight: 600; }
+.account-match[data-state="ok"] { color: #2f7d55; }
+.account-match[data-state="ok"]::before { content: "\2713  "; }
+.account-match[data-state="bad"] { color: #a63a26; }
+html[data-theme="dark"] .account-match[data-state="ok"] { color: #95d9b2; }
+html[data-theme="dark"] .account-match[data-state="bad"] { color: #f3a08a; }
 
 .account-code-input {
   font-size: 1.55rem;

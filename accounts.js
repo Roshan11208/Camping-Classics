@@ -534,6 +534,7 @@
       $("#accountSwitchText").textContent = signup ? "Already have an account?" : "New to Camping Classics?";
       $("#accountSwitchMode").textContent = signup ? "Sign in" : "Create an account";
       setError(""); setNotice("");
+      confirmPairs[0].reset();
       setStep("start");
     }
 
@@ -561,6 +562,52 @@
       try { return await task(); }
       finally { setBusy(button, false, label); }
     }
+
+    /* "Confirm password" slides in once the first password is long enough. */
+    function makeConfirmPair(pwId, confirmId, wrapId, matchId) {
+      const pw = () => document.getElementById(pwId);
+      const confirm = () => document.getElementById(confirmId);
+      const wrap = () => document.getElementById(wrapId);
+      const match = () => document.getElementById(matchId);
+      let shown = false, touched = false;
+      function show(on) {
+        shown = on;
+        wrap().classList.toggle("is-shown", on);
+        if (on) wrap().removeAttribute("inert"); else wrap().setAttribute("inert", "");
+      }
+      function update() {
+        const a = pw().value, b = confirm().value;
+        if (!shown && a.length >= MIN_PASSWORD) show(true);
+        if (shown && !a) { show(false); confirm().value = ""; touched = false; }
+        const el = match();
+        if (!b) { el.textContent = ""; el.dataset.state = ""; return; }
+        if (a === b) {
+          el.textContent = "Passwords match"; el.dataset.state = "ok";
+          if (/match|Re-enter/.test($("#accountSignInError").textContent)) setError("");
+          return;
+        }
+        if (touched || b.length >= a.length) { el.textContent = "Passwords don't match"; el.dataset.state = "bad"; }
+        else { el.textContent = ""; el.dataset.state = ""; }
+      }
+      return {
+        bind() {
+          pw().addEventListener("input", update);
+          confirm().addEventListener("input", update);
+          confirm().addEventListener("blur", () => { touched = true; update(); });
+        },
+        reset() { confirm().value = ""; touched = false; show(false); update(); },
+        // Returns an error message, or "" when the pair is good to submit.
+        check() {
+          if (!shown || !confirm().value) { show(true); setTimeout(() => confirm().focus(), 30); return "Re-enter your password to confirm it."; }
+          if (confirm().value !== pw().value) { touched = true; update(); confirm().focus(); return "Passwords don't match. Re-enter them."; }
+          return "";
+        }
+      };
+    }
+    const confirmPairs = [
+      makeConfirmPair("accountPassword", "accountPasswordConfirm", "accountConfirmWrap", "accountConfirmMatch"),
+      makeConfirmPair("accountNewPassword", "accountNewPasswordConfirm", "accountResetConfirmWrap", "accountResetConfirmMatch")
+    ];
 
     function openSignIn(options) {
       signInOptions = options || {};
@@ -750,13 +797,14 @@
         setError(""); setNotice(""); setStep("start");
       }));
       signInDialog.querySelectorAll("[data-reveal]").forEach(btn => btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.reveal);
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
+        const inputs = btn.dataset.reveal.split(" ").map(id => document.getElementById(id)).filter(Boolean);
+        const show = inputs[0].type === "password";
+        inputs.forEach(input => { input.type = show ? "text" : "password"; });
         btn.setAttribute("aria-pressed", String(show));
-        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
-        input.focus();
+        btn.setAttribute("aria-label", show ? "Hide passwords" : "Show password");
+        inputs[0].focus();
       }));
+      confirmPairs.forEach(pair => pair.bind());
       signInDialog.querySelectorAll(".account-code-input").forEach(input => input.addEventListener("input", () => {
         const digits = input.value.replace(/\D/g, "").slice(0, 6);
         input.value = digits;
@@ -771,6 +819,7 @@
         if (!validEmail(email)) { setError("Enter a valid email address."); $("#accountEmail").focus(); return; }
         if (!password) { setError("Enter your password."); $("#accountPassword").focus(); return; }
         if (signup && password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your password."); $("#accountPassword").focus(); return; }
+        if (signup) { const problem = confirmPairs[0].check(); if (problem) { setError(problem); return; } }
         setError("");
         const button = $("#accountPasswordSubmit");
         try {
@@ -839,7 +888,7 @@
         try {
           await withBusy($("#accountForgotSubmit"), "Sending…", () => sendResetCode(email));
           pendingEmail = email;
-          $("#accountResetCode").value = ""; $("#accountNewPassword").value = "";
+          $("#accountResetCode").value = ""; $("#accountNewPassword").value = ""; confirmPairs[1].reset();
           setStep("reset");
           setNotice("If there's an account for " + email + ", a code is on its way.");
         } catch (error) { setError(friendlyAuthError(error)); }
@@ -851,6 +900,7 @@
         const password = $("#accountNewPassword").value;
         if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
         if (password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your new password."); return; }
+        const problem = confirmPairs[1].check(); if (problem) { setError(problem); return; }
         setError("");
         try {
           await withBusy($("#accountResetSubmit"), "Saving…", async () => {
