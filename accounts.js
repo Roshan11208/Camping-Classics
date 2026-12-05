@@ -6,8 +6,10 @@
   const SUPABASE_URL = "https://rrxbohzpnersqjuvyqfr.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gVhAuxwlgveqY1KomyWJ2g_XFpvnggs";
   const MIN_PASSWORD = 8;
-  // Email + password sign-in. Off until Supabase can send code emails (Authentication > Emails > SMTP).
-  const EMAIL_ACCOUNTS = false;
+  // Email + password sign-in. Shown on preview links for testing; on the live site it stays
+  // off until Supabase can send code emails (Authentication > Emails > SMTP). Set to true then.
+  const EMAIL_ACCOUNTS_LIVE = false;
+  const EMAIL_ACCOUNTS = EMAIL_ACCOUNTS_LIVE || location.hostname !== "camping-classics.pages.dev";
 
   const DEVICE_TRIPS_KEY = "camping-classics-saved-trips-v15";
   const SESSION_KEY = "camping-classics-session-v1";
@@ -687,6 +689,7 @@
         baseCopy = { title: "Sign in to Camping Classics", lede: "Save trips to your account and open them on any device." };
       }
       $("#accountPassword").value = "";
+      $("#accountAgree").checked = false;
       setError(""); setNotice("");
       if (signInOptions.mode === "signup") setMode("signup");
       else { signInDialog.dataset.mode = "signin"; setStep("start"); }
@@ -855,6 +858,9 @@
       });
 
       $("#accountUseEmail").hidden = !EMAIL_ACCOUNTS;
+      $("#accountAgree").addEventListener("change", () => {
+        if ($("#accountAgree").checked && /Terms of Use/.test($("#accountSignInError").textContent)) setError("");
+      });
       $("#accountUseEmail").addEventListener("click", () => setMode(signInDialog.dataset.mode || "signin"));
       [$("#accountTabSignin"), $("#accountTabSignup")].forEach(tab => {
         tab.addEventListener("click", () => { if (signInDialog.dataset.mode !== tab.dataset.mode) setMode(tab.dataset.mode); });
@@ -893,6 +899,11 @@
         if (!password) { setError("Enter your password."); $("#accountPassword").focus(); return; }
         if (signup && password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your password."); $("#accountPassword").focus(); return; }
         if (signup) { const problem = confirmPairs[0].check(); if (problem) { setError(problem); return; } }
+        if (signup && !$("#accountAgree").checked) {
+          setError("Tick the box to agree to the Terms of Use and Privacy Policy.");
+          $("#accountAgree").focus();
+          return;
+        }
         setError("");
         const button = $("#accountPasswordSubmit");
         try {

@@ -768,3 +768,27 @@ html[data-theme="dark"] .account-progress li.is-done span { color: #10241b; }
   transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
 }
 .account-signin[data-mode="signup"]:is([data-step="email"], [data-step="verify"]) .account-brand::after { opacity: 1; transform: scale(1); }
+
+
+/* Terms agreement on Create account */
+.account-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.account-agree:has(input:checked) { border-color: var(--primary); background: var(--surface); }
+.account-agree:has(input:focus-visible) { outline: 3px solid #bb882c; outline-offset: 2px; }
+.account-agree input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--primary); cursor: pointer; }
+.account-agree a { color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.account-signin[data-mode="signin"] .account-agree { display: none; }
+/* The checkbox replaces the small print on Create account and its code step */
+.account-signin[data-mode="signup"]:is([data-step="email"], [data-step="verify"]) .account-fine { display: none; }
