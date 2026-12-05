@@ -199,6 +199,7 @@ body.account-dialog-open { overflow: hidden; }
 @keyframes acct-slide-down { to { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
+  .account-menu { animation: none; }
   .account-confirm-field { transition: none; }
   .account-step { animation: none !important; }
   .account-dialog[open], .account-dialog.is-closing,
@@ -792,3 +793,95 @@ html[data-theme="dark"] .account-progress li.is-done span { color: #10241b; }
 .account-signin[data-mode="signin"] .account-agree { display: none; }
 /* The checkbox replaces the small print on Create account and its code step */
 .account-signin[data-mode="signup"]:is([data-step="email"], [data-step="verify"]) .account-fine { display: none; }
+
+/* ---------- Account panel: menu, stats, next trip ---------- */
+.account-panel-actions { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; gap: 6px; }
+.account-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--alt);
+  color: var(--text);
+  cursor: pointer;
+}
+.account-icon-btn:hover,
+.account-icon-btn[aria-expanded="true"] { filter: brightness(.95); background: var(--border); }
+.account-icon-btn:focus-visible,
+.account-menu-item:focus-visible { outline: 3px solid #bb882c; outline-offset: 2px; }
+.account-more { position: relative; }
+.account-menu {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  min-width: 228px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(10, 35, 28, .2);
+  transform-origin: top right;
+  animation: acct-menu .16s var(--acct-ease);
+}
+.account-menu[hidden] { display: none; }
+@keyframes acct-menu { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.account-menu-item svg { flex: none; color: var(--muted); }
+.account-menu-item:hover { background: var(--alt); }
+.account-menu-item.is-danger,
+.account-menu-item.is-danger svg { color: var(--acct-danger); }
+.account-menu-item.is-danger { margin-top: 2px; border-top: 1px solid var(--border); border-radius: 0 0 9px 9px; padding-top: 12px; }
+
+.account-panel .account-identity { padding-right: 84px; }
+.account-panel .account-sync-status { margin: 12px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+.account-next {
+  display: grid;
+  gap: 2px;
+  margin: 16px 0 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #163e32, #0f2e24);
+  color: #e0e9df;
+}
+.account-next-label { color: var(--acct-ember); font-size: .78rem; font-weight: 700; }
+.account-next strong { color: #fffdf4; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.account-next span:last-child { font-size: .88rem; }
+.account-next[data-state="empty"] strong { font-size: 1rem; }
+
+.account-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.account-stat {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.account-stat-value { color: var(--text); font-size: 1.45rem; font-weight: 750; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.account-stat-label { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.account-since { margin: 12px 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
+
+.account-panel #accountViewTrips,
+.account-panel #accountReauth { margin-top: 16px; }
+.account-signout-row { margin-top: 6px; text-align: center; }
+.account-signout-link { color: var(--muted); font-size: .9rem; }
+.account-signout-link:hover { color: var(--text); }

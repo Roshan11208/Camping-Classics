@@ -790,7 +790,16 @@
 
   <dialog class="account-dialog account-panel" id="accountPanel" aria-labelledby="accountPanelName">
     <div class="account-sheet">
-      <button class="account-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="account-panel-actions">
+        <div class="account-more">
+          <button class="account-icon-btn" id="accountMore" type="button" aria-label="More account options" aria-haspopup="menu" aria-expanded="false" aria-controls="accountMoreMenu"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/></svg></button>
+          <div class="account-menu" id="accountMoreMenu" role="menu" aria-label="More account options" hidden>
+            <button class="account-menu-item" id="accountBackup" type="button" role="menuitem"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4-4l4 4 4-4M4 16h12"/></svg><span>Download trip backup</span></button>
+            <button class="account-menu-item is-danger" id="accountDelete" type="button" role="menuitem"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m-6 0l1 10h6l1-10"/></svg><span class="btn-label">Delete account</span></button>
+          </div>
+        </div>
+        <button class="account-icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
       <div class="account-sheet-body">
         <div class="account-identity">
           <span class="account-avatar account-avatar-lg" id="accountPanelAvatar" aria-hidden="true"></span>
@@ -799,14 +808,26 @@
             <p id="accountPanelEmail" hidden></p>
           </div>
         </div>
-        <div class="account-sync-card">
-          <p class="account-sync-status" id="accountPanelStatus" role="status"></p>
-          <p class="account-sync-trips" id="accountPanelTrips"></p>
+        <p class="account-sync-status" id="accountPanelStatus" role="status"></p>
+
+        <div class="account-next" id="accountNext">
+          <span class="account-next-label">Next up</span>
+          <strong id="accountNextTrip"></strong>
+          <span id="accountNextWhen"></span>
         </div>
+
+        <div class="account-stats" aria-label="Your camping stats">
+          <div class="account-stat"><span class="account-stat-value" id="accountStatSaved">0</span><span class="account-stat-label">Trips saved</span></div>
+          <div class="account-stat"><span class="account-stat-value" id="accountStatDone">0</span><span class="account-stat-label">Trips completed</span></div>
+          <div class="account-stat"><span class="account-stat-value" id="accountStatPacked">0</span><span class="account-stat-label">Items packed</span></div>
+          <div class="account-stat"><span class="account-stat-value" id="accountStatDays">0</span><span class="account-stat-label">Days outdoors</span></div>
+        </div>
+        <p class="account-since" id="accountSince" hidden></p>
+
         <button class="btn primary account-wide-btn" id="accountReauth" type="button" hidden>Sign in again</button>
-        <button class="btn secondary account-wide-btn" id="accountSignOut" type="button"><span class="btn-label">Sign out</span></button>
-        <div class="account-danger-zone">
-          <button class="account-link-btn account-danger-link" id="accountDelete" type="button"><span class="btn-label">Delete account</span></button>
+        <button class="btn primary account-wide-btn" id="accountViewTrips" type="button">View my trips</button>
+        <div class="account-signout-row">
+          <button class="account-link-btn account-signout-link" id="accountSignOut" type="button"><span class="btn-label">Sign out</span></button>
         </div>
       </div>
     </div>
@@ -1016,7 +1037,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-Y37iKCDC1TbbyQVhxyPLpp26BgCg2dykFLW4/3/aDMr0opbm+IVO7euJJMwk2vEJ"></script>
+  <script src="accounts.js?v=2" integrity="sha384-iwLgKesb4FYx+ZOUVbO1aSIAkAe0SXAcPSC8NYlLaKPZX9/yir5lG1AKujjsV90A"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>

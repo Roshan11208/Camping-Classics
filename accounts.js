@@ -95,7 +95,8 @@
       user: {
         id: data.user.id,
         email: data.user.email || "",
-        name: (data.user.user_metadata && (data.user.user_metadata.full_name || data.user.user_metadata.name)) || ""
+        name: (data.user.user_metadata && (data.user.user_metadata.full_name || data.user.user_metadata.name)) || "",
+        createdAt: data.user.created_at || ""
       },
       expired: false
     };
@@ -492,7 +493,11 @@
       dialog.addEventListener("close", () => {
         if (!document.querySelector("dialog.account-dialog[open]")) document.body.classList.remove("account-dialog-open");
       });
-      dialog.addEventListener("cancel", event => { event.preventDefault(); closeDialog(dialog); });
+      dialog.addEventListener("cancel", event => {
+        event.preventDefault();
+        if (dialog === accountDialog && !$("#accountMoreMenu").hidden) { setMoreMenu(false); $("#accountMore").focus(); return; }
+        closeDialog(dialog);
+      });
       dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(dialog); });
       dialog.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeDialog(dialog)));
     }
@@ -723,6 +728,7 @@
       $("#accountPanelName").textContent = state.user.name || state.user.email;
       $("#accountPanelEmail").textContent = state.user.name ? state.user.email : "";
       $("#accountPanelEmail").hidden = !state.user.name;
+      setMoreMenu(false);
       renderPanelStatus(state);
       openDialog(accountDialog);
       if (!state.expired && Date.now() - lastPullAt > 15000) pull();
@@ -733,8 +739,58 @@
       el.textContent = statusText(state);
       el.dataset.sync = state.expired ? "expired" : state.sync;
       $("#accountReauth").hidden = !state.expired;
-      const count = readTrips(api.tripsKey()).length;
-      $("#accountPanelTrips").textContent = count === 1 ? "1 trip in your account" : count + " trips in your account";
+      $("#accountViewTrips").hidden = state.expired;
+      renderStats(state);
+    }
+
+    /* Little camping stats, worked out from the trips in the account */
+    function renderStats(state) {
+      const trips = readTrips(api.tripsKey());
+      let packed = 0, days = 0;
+      trips.forEach(trip => {
+        Object.values(trip.checklist || {}).forEach(items => {
+          if (Array.isArray(items)) items.forEach(item => { if (item && item.checked) packed += 1; });
+        });
+        days += Math.max(0, Number(trip.planner && trip.planner.days) || 0);
+      });
+      const fmt = n => n.toLocaleString();
+      $("#accountStatSaved").textContent = fmt(trips.length);
+      $("#accountStatDone").textContent = fmt(trips.filter(t => t.archived).length);
+      $("#accountStatPacked").textContent = fmt(packed);
+      $("#accountStatDays").textContent = fmt(days);
+
+      // Next dated trip that hasn't happened yet
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const upcoming = trips
+        .filter(t => !t.archived && t.planner && /^\d{4}-\d{2}-\d{2}$/.test(t.planner.startDate || ""))
+        .map(t => { const [y, m, d] = t.planner.startDate.split("-").map(Number); return { trip: t, date: new Date(y, m - 1, d) }; })
+        .filter(x => x.date >= today)
+        .sort((a, b) => a.date - b.date)[0];
+      const box = $("#accountNext");
+      if (upcoming) {
+        const daysAway = Math.round((upcoming.date - today) / 86400000);
+        box.dataset.state = "trip";
+        $("#accountNextTrip").textContent = upcoming.trip.name || "Your next trip";
+        $("#accountNextWhen").textContent = daysAway === 0 ? "Today. Have a great trip!" : daysAway === 1 ? "Tomorrow" : "In " + daysAway + " days, " +
+          upcoming.date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      } else {
+        box.dataset.state = "empty";
+        $("#accountNextTrip").textContent = trips.length ? "No dates yet" : "Your first trip";
+        $("#accountNextWhen").textContent = trips.length ? "Add dates to a trip to start a countdown." : "Plan a trip and save it to see it here.";
+      }
+
+      const since = $("#accountSince");
+      const created = state.user && state.user.createdAt ? new Date(state.user.createdAt) : null;
+      since.hidden = !created || isNaN(created);
+      if (!since.hidden) since.textContent = "Camper since " + created.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    }
+
+    function setMoreMenu(open) {
+      const menu = $("#accountMoreMenu");
+      if (!menu) return;
+      menu.hidden = !open;
+      $("#accountMore").setAttribute("aria-expanded", String(open));
+      if (open) setTimeout(() => { const first = menu.querySelector("[role=menuitem]"); if (first) first.focus(); }, 20);
     }
 
     function confirmAction({ title, body, confirmLabel, cancelLabel, danger }) {
@@ -993,6 +1049,32 @@
 
       $("#accountReauth").addEventListener("click", () => { closeDialog(accountDialog); openSignIn({ reason: "expired" }); });
 
+      $("#accountMore").addEventListener("click", event => {
+        event.stopPropagation();
+        setMoreMenu($("#accountMoreMenu").hidden);
+      });
+      $("#accountMoreMenu").addEventListener("keydown", event => {
+        const items = [...$("#accountMoreMenu").querySelectorAll("[role=menuitem]")];
+        const i = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") { event.preventDefault(); items[(i + 1) % items.length].focus(); }
+        if (event.key === "ArrowUp") { event.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        if (event.key === "Tab") setMoreMenu(false);
+      });
+      accountDialog.addEventListener("click", event => {
+        if (!$("#accountMoreMenu").hidden && !event.target.closest(".account-more")) setMoreMenu(false);
+      });
+      $("#accountBackup").addEventListener("click", () => {
+        setMoreMenu(false);
+        const exportButton = document.getElementById("exportTripBackup");
+        if (exportButton) exportButton.click();
+        toast("Trip backup downloaded.");
+      });
+      $("#accountViewTrips").addEventListener("click", () => {
+        closeDialog(accountDialog);
+        const section = document.getElementById("saved-trips");
+        if (section) setTimeout(() => section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 200);
+      });
+
       $("#accountSignOut").addEventListener("click", async () => {
         const button = $("#accountSignOut");
         setBusy(button, true, "Signing out…");
@@ -1010,6 +1092,7 @@
       });
 
       $("#accountDelete").addEventListener("click", async () => {
+        setMoreMenu(false);
         const go = await confirmAction({
           title: "Delete your account?",
           body: "This permanently deletes your account and every trip saved to it. Download a trip backup first if you want a copy. This can't be undone.",
