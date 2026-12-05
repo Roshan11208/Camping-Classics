@@ -6,6 +6,8 @@
   const SUPABASE_URL = "https://rrxbohzpnersqjuvyqfr.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gVhAuxwlgveqY1KomyWJ2g_XFpvnggs";
   const MIN_PASSWORD = 8;
+  // Email + password sign-in. Off until Supabase can send code emails (Authentication > Emails > SMTP).
+  const EMAIL_ACCOUNTS = false;
 
   const DEVICE_TRIPS_KEY = "camping-classics-saved-trips-v15";
   const SESSION_KEY = "camping-classics-session-v1";
@@ -397,6 +399,7 @@
 
   const api = {
     minPassword: MIN_PASSWORD,
+    emailAccounts: EMAIL_ACCOUNTS,
     state() {
       return {
         signedIn: Boolean(session),
@@ -851,6 +854,7 @@
         catch (e) { setBusy($("#accountGoogle"), false, "Continue with Google"); setError("Couldn't open Google sign-in. Try again."); }
       });
 
+      $("#accountUseEmail").hidden = !EMAIL_ACCOUNTS;
       $("#accountUseEmail").addEventListener("click", () => setMode(signInDialog.dataset.mode || "signin"));
       [$("#accountTabSignin"), $("#accountTabSignup")].forEach(tab => {
         tab.addEventListener("click", () => { if (signInDialog.dataset.mode !== tab.dataset.mode) setMode(tab.dataset.mode); });

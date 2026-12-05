@@ -654,6 +654,7 @@ html[data-theme="dark"] .otp[data-state="error"] .otp-box { background: #3b231d;
   font-size: .95rem;
   cursor: pointer;
 }
+.account-email-choice[hidden] { display: none; }
 .account-email-choice svg { color: var(--muted); }
 .account-email-choice:hover { background: var(--alt); }
 .account-email-choice:focus-visible,
