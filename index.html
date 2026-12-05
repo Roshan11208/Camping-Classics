@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-dashboard-1">
+<html lang="en" data-release="camping-classics-dashboard-2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="styles.css?v=mobile-20261129" />
   <link rel="stylesheet" href="card-browser.css?v=58" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="theme-color" content="#163e32" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=1"></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
@@ -664,8 +665,9 @@
 
 
 
-  <button class="feedback-fab" id="feedbackButton" type="button">
-    Give Feedback
+  <button class="feedback-fab" id="feedbackButton" type="button" aria-label="Give Feedback">
+    <svg class="feedback-fab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
+    <span class="feedback-fab-label">Give Feedback</span>
   </button>
 
   <div class="modal-backdrop" id="sharedTripModal" hidden>

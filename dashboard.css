@@ -9,7 +9,7 @@
   .trip-welcome .hero-photo {border-radius:0;object-position:center 56%}
   .trip-welcome .hero-photo-wrap::after {
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg,#0a231cf5 4%,#0a231cdd 28%,#0a231c6b 55%,transparent 80%);
+    background:linear-gradient(90deg,#0a231ce6 0%,#0a231cb3 30%,#0a231c33 55%,transparent 72%);
   }
   .welcome-copy {padding:clamp(26px,4vw,60px);max-width:66%;pointer-events:none}
   .welcome-copy a {pointer-events:auto}
@@ -50,7 +50,7 @@
   }
   @media (max-width:700px) {
     .trip-welcome .hero-grid {min-height:330px;border-radius:18px}
-    .trip-welcome .hero-photo-wrap::after {background:linear-gradient(90deg,#0a231cda,#0a231c54),linear-gradient(0deg,#0a231c99,transparent 80%)}
+    .trip-welcome .hero-photo-wrap::after {background:linear-gradient(90deg,#0a231cc2,#0a231c26 85%),linear-gradient(0deg,#0a231c8c,transparent 60%)}
     .welcome-copy {max-width:100%;padding:26px 22px 40px}
     .welcome-copy h1 {font-size:clamp(2.55rem,9vw,3.5rem)}
     .welcome-copy .hero-actions {display:flex;flex-wrap:wrap}
@@ -63,5 +63,11 @@
     .dashboard-shortcuts small {font-size:.72rem;line-height:1.35}
     .shortcut-arrow {display:none}
   }
+}
+.feedback-fab {display:inline-flex;align-items:center;gap:7px}
+.feedback-fab-icon {flex:none}
+@media screen and (max-width:700px) {
+  .feedback-fab {width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}
+  .feedback-fab-label {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media print {.dashboard-shortcuts {display:none}}
