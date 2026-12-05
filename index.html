@@ -720,7 +720,11 @@
 
         <form class="account-step account-form" data-for="verify" id="accountVerifyForm" novalidate>
           <label class="account-field-label" for="accountCode">6-digit code</label>
-          <input class="account-input account-code-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+          <div class="otp" data-otp="accountCode" data-auto="1">
+            <input class="otp-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false">
+            <div class="otp-boxes" aria-hidden="true"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
+            <div class="otp-seal" aria-hidden="true"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="24"/><path d="M16 27l7 7 13-15"/></svg></div>
+          </div>
           <button class="btn primary account-wide-btn" id="accountVerify" type="submit"><span class="btn-label">Verify and sign in</span></button>
           <div class="account-row-links">
             <button class="account-link-btn" id="accountResend" type="button">Send a new code</button>
@@ -737,7 +741,11 @@
 
         <form class="account-step account-form" data-for="reset" id="accountResetForm" novalidate>
           <label class="account-field-label" for="accountResetCode">6-digit code</label>
-          <input class="account-input account-code-input" id="accountResetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+          <div class="otp" data-otp="accountResetCode">
+            <input class="otp-input" id="accountResetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false">
+            <div class="otp-boxes" aria-hidden="true"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
+            <div class="otp-seal" aria-hidden="true"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="24"/><path d="M16 27l7 7 13-15"/></svg></div>
+          </div>
           <label class="account-field-label" for="accountNewPassword">New password</label>
           <div class="account-password">
             <input class="account-input" id="accountNewPassword" type="password" autocomplete="new-password" required>
@@ -988,7 +996,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-cWvMqWUbGjgjCzwO0wLyMVOhajtopeV5kLnMcpdgfBS4RDLpdAv4s9GJndEakoxC"></script>
+  <script src="accounts.js?v=2" integrity="sha384-seOyghn8PwAU+kNzQpcWe7qv1QbNnCZniHKqgZbviVeZKujhtNjQenwFsPhBSUEg"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-oHQ9DMv7mp9pGrVw/6LUkfMWaAvUQbrMHjNP7RoFDD5jqBYMUSfQ3h/HuL6004Wk"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>

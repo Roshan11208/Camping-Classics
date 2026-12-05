@@ -563,6 +563,65 @@
       finally { setBusy(button, false, label); }
     }
 
+    /* Six-box code entry. One real input sits over the boxes so paste and
+       iPhone "From Mail" code autofill keep working. */
+    const wait = ms => new Promise(resolve => setTimeout(resolve, matchMedia("(prefers-reduced-motion: reduce)").matches ? Math.min(ms, 120) : ms));
+    function makeOtp(inputId) {
+      const input = document.getElementById(inputId);
+      const root = input.closest(".otp");
+      const boxes = [...root.querySelectorAll(".otp-box")];
+      const auto = root.dataset.auto === "1";
+      let onComplete = null;
+      function render() {
+        const digits = input.value.replace(/\D/g, "").slice(0, 6);
+        if (input.value !== digits) input.value = digits;
+        boxes.forEach((box, i) => {
+          const had = box.textContent;
+          box.textContent = digits[i] || "";
+          box.classList.toggle("is-filled", Boolean(digits[i]));
+          if (!had && digits[i]) { box.classList.remove("is-filled"); void box.offsetWidth; box.classList.add("is-filled"); }
+          box.classList.toggle("is-active", i === Math.min(digits.length, 5));
+        });
+        try { input.setSelectionRange(digits.length, digits.length); } catch (_) {}
+        if (digits.length === 6 && auto && onComplete && !root.dataset.state) onComplete();
+      }
+      input.addEventListener("input", () => { if (root.dataset.state === "error") root.dataset.state = ""; render(); });
+      input.addEventListener("focus", () => { root.classList.add("is-focused"); render(); });
+      input.addEventListener("blur", () => root.classList.remove("is-focused"));
+      ["click", "keyup"].forEach(type => input.addEventListener(type, () => {
+        try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
+      }));
+      return {
+        value: () => input.value,
+        onComplete(fn) { onComplete = fn; },
+        clear() { input.value = ""; root.dataset.state = ""; render(); },
+        focus() { input.focus(); },
+        // Runs the lap animation while `task` is pending, then merges into the seal on success.
+        async run(task) {
+          root.dataset.state = "checking";
+          input.blur();
+          const started = Date.now();
+          try {
+            const result = await task();
+            await wait(Math.max(0, 850 - (Date.now() - started))); // let each box finish its lap
+            root.dataset.state = "merging";
+            await wait(430);
+            root.dataset.state = "sealed";
+            await wait(1050);
+            return result;
+          } catch (error) {
+            root.dataset.state = "error";
+            await wait(450);
+            input.value = "";
+            render();
+            input.focus();
+            throw error;
+          }
+        }
+      };
+    }
+    let otpVerify = null, otpReset = null;
+
     /* "Confirm password" slides in once the first password is long enough. */
     function makeConfirmPair(pwId, confirmId, wrapId, matchId) {
       const pw = () => document.getElementById(pwId);
@@ -805,11 +864,9 @@
         inputs[0].focus();
       }));
       confirmPairs.forEach(pair => pair.bind());
-      signInDialog.querySelectorAll(".account-code-input").forEach(input => input.addEventListener("input", () => {
-        const digits = input.value.replace(/\D/g, "").slice(0, 6);
-        input.value = digits;
-        if (digits.length === 6 && input.id === "accountCode") $("#accountVerifyForm").requestSubmit();
-      }));
+      otpVerify = makeOtp("accountCode");
+      otpReset = makeOtp("accountResetCode");
+      otpVerify.onComplete(() => $("#accountVerifyForm").requestSubmit());
 
       $("#accountPasswordForm").addEventListener("submit", async event => {
         event.preventDefault();
@@ -828,7 +885,7 @@
               const result = await signUpWithPassword(email, password);
               if (result.signedIn) { await finishSignIn("Account created. Welcome to Camping Classics."); return; }
               pendingEmail = email;
-              $("#accountCode").value = "";
+              otpVerify.clear();
               setStep("verify");
             } else {
               await signInWithPassword(email, password);
@@ -839,7 +896,7 @@
           if (!signup && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) {
             pendingEmail = email;
             try { await resendSignupCode(email); } catch (_) {}
-            $("#accountCode").value = "";
+            otpVerify.clear();
             setStep("verify");
             setNotice("Confirm your email first. We sent a new code.");
             return;
@@ -856,15 +913,14 @@
 
       $("#accountVerifyForm").addEventListener("submit", async event => {
         event.preventDefault();
-        const code = $("#accountCode").value.replace(/\D/g, "");
-        if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
-        setError("");
+        const code = otpVerify.value();
+        if (code.length !== 6) { setError("Enter the 6-digit code from your email."); otpVerify.focus(); return; }
+        if ($("#accountCode").closest(".otp").dataset.state) return;
+        setError(""); setNotice("");
         try {
-          await withBusy($("#accountVerify"), "Checking…", async () => {
-            await verifySignupCode(pendingEmail, code);
-            await finishSignIn("Email confirmed. Welcome to Camping Classics.");
-          });
-        } catch (error) { setError(friendlyAuthError(error)); $("#accountCode").select(); }
+          await withBusy($("#accountVerify"), "Checking…", () => otpVerify.run(() => verifySignupCode(pendingEmail, code)));
+        } catch (error) { setError(friendlyAuthError(error)); return; }
+        await finishSignIn("Email confirmed. Welcome to Camping Classics.");
       });
 
       $("#accountResend").addEventListener("click", async () => {
@@ -888,7 +944,7 @@
         try {
           await withBusy($("#accountForgotSubmit"), "Sending…", () => sendResetCode(email));
           pendingEmail = email;
-          $("#accountResetCode").value = ""; $("#accountNewPassword").value = ""; confirmPairs[1].reset();
+          otpReset.clear(); $("#accountNewPassword").value = ""; confirmPairs[1].reset();
           setStep("reset");
           setNotice("If there's an account for " + email + ", a code is on its way.");
         } catch (error) { setError(friendlyAuthError(error)); }
@@ -896,18 +952,16 @@
 
       $("#accountResetForm").addEventListener("submit", async event => {
         event.preventDefault();
-        const code = $("#accountResetCode").value.replace(/\D/g, "");
+        const code = otpReset.value();
         const password = $("#accountNewPassword").value;
         if (code.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
         if (password.length < MIN_PASSWORD) { setError("Use at least " + MIN_PASSWORD + " characters for your new password."); return; }
         const problem = confirmPairs[1].check(); if (problem) { setError(problem); return; }
         setError("");
         try {
-          await withBusy($("#accountResetSubmit"), "Saving…", async () => {
-            await resetPassword(pendingEmail, code, password);
-            await finishSignIn("Password updated. You're signed in.");
-          });
-        } catch (error) { setError(friendlyAuthError(error)); }
+          await withBusy($("#accountResetSubmit"), "Saving…", () => otpReset.run(() => resetPassword(pendingEmail, code, password)));
+        } catch (error) { setError(friendlyAuthError(error)); return; }
+        await finishSignIn("Password updated. You're signed in.");
       });
 
       $("#accountReauth").addEventListener("click", () => { closeDialog(accountDialog); openSignIn({ reason: "expired" }); });

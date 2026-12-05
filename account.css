@@ -353,15 +353,6 @@ html[data-theme="dark"] .account-input:focus { box-shadow: 0 0 0 3px rgba(149, 2
 html[data-theme="dark"] .account-match[data-state="ok"] { color: #95d9b2; }
 html[data-theme="dark"] .account-match[data-state="bad"] { color: #f3a08a; }
 
-.account-code-input {
-  font-size: 1.55rem;
-  font-weight: 650;
-  letter-spacing: .5em;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  padding-left: calc(14px + .5em);
-}
-.account-code-input::placeholder { color: var(--muted); opacity: .35; }
 .account-wide-btn { width: 100%; justify-content: center; min-height: 48px; }
 
 .account-switch { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: .92rem; }
@@ -511,4 +502,133 @@ html[data-theme="dark"] .account-toast { background: #e9f3ed; color: #10241b; }
 
 @media print {
   .account-button, .account-dialog, .account-toast, .account-trips-note, .account-import { display: none !important; }
+}
+
+/* ---------- Code entry: six boxes, a campfire lap, then one seal ---------- */
+@property --otp-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.otp { position: relative; --otp-gap: 8px; height: 58px; }
+.otp-input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px; /* stops iOS zooming in */
+  letter-spacing: 1.5em;
+  opacity: .01;
+  outline: none;
+  cursor: text;
+}
+.otp-input::selection { background: transparent; }
+.otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--otp-gap);
+  height: 100%;
+}
+.otp-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .15s ease, background-color .15s ease, transform .45s var(--acct-ease), opacity .3s ease;
+}
+.otp-box.is-filled { background: var(--surface); border-color: #b9c6bd; animation: otp-pop .18s var(--acct-ease); }
+@keyframes otp-pop { 50% { transform: scale(1.06); } }
+html[data-theme="dark"] .otp-box.is-filled { border-color: #5a7466; }
+
+/* Active box: a blinking caret, like a cursor in the box */
+.otp.is-focused .otp-box.is-active { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px rgba(33, 96, 71, .14); }
+.otp.is-focused .otp-box.is-active::after {
+  content: "";
+  width: 2px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: otp-caret 1s steps(1) infinite;
+}
+@keyframes otp-caret { 50% { opacity: 0; } }
+
+/* Checking: an ember light runs one lap around each box in turn */
+.otp-box::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--otp-angle), transparent 0 62%, #e0913a 80%, var(--acct-ember) 92%, #fff3d4 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+.otp[data-state="checking"] .otp-box { border-color: rgba(224, 145, 58, .35); }
+.otp[data-state="checking"] .otp-box::before { opacity: 1; animation: otp-lap .85s linear infinite; }
+.otp[data-state="checking"] .otp-box:nth-child(2)::before { animation-delay: .1s; }
+.otp[data-state="checking"] .otp-box:nth-child(3)::before { animation-delay: .2s; }
+.otp[data-state="checking"] .otp-box:nth-child(4)::before { animation-delay: .3s; }
+.otp[data-state="checking"] .otp-box:nth-child(5)::before { animation-delay: .4s; }
+.otp[data-state="checking"] .otp-box:nth-child(6)::before { animation-delay: .5s; }
+@keyframes otp-lap { to { --otp-angle: 360deg; } }
+
+/* Success: six boxes slide into the middle and become one */
+.otp-box:nth-child(1) { --otp-shift: 2.5; }
+.otp-box:nth-child(2) { --otp-shift: 1.5; }
+.otp-box:nth-child(3) { --otp-shift: .5; }
+.otp-box:nth-child(4) { --otp-shift: -.5; }
+.otp-box:nth-child(5) { --otp-shift: -1.5; }
+.otp-box:nth-child(6) { --otp-shift: -2.5; }
+.otp:is([data-state="merging"], [data-state="sealed"]) .otp-box {
+  transform: translateX(calc(var(--otp-shift) * (100% + var(--otp-gap)))) scale(.86);
+  border-color: var(--acct-ember);
+  background: var(--surface);
+  color: transparent;
+}
+.otp[data-state="sealed"] .otp-box { opacity: 0; transform: translateX(calc(var(--otp-shift) * (100% + var(--otp-gap)))) scale(.5); }
+
+.otp-seal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.otp-seal svg { opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1); overflow: visible; }
+.otp-seal circle { fill: var(--acct-forest); stroke: var(--acct-ember); stroke-width: 2; }
+.otp-seal path { fill: none; stroke: var(--acct-ember); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 34; stroke-dashoffset: 34; }
+.otp[data-state="sealed"] .otp-seal svg { opacity: 1; transform: scale(1); animation: otp-glow 1.4s ease-out .15s; }
+.otp[data-state="sealed"] .otp-seal path { transition: stroke-dashoffset .35s ease .25s; stroke-dashoffset: 0; }
+@keyframes otp-glow {
+  0% { filter: drop-shadow(0 0 0 rgba(242, 210, 139, 0)); }
+  35% { filter: drop-shadow(0 0 14px rgba(242, 210, 139, .9)) drop-shadow(0 0 28px rgba(224, 145, 58, .45)); }
+  100% { filter: drop-shadow(0 0 6px rgba(242, 210, 139, .35)); }
+}
+
+/* Wrong code: a short shake in clay red, then the boxes clear */
+.otp[data-state="error"] .otp-boxes { animation: otp-shake .4s ease; }
+.otp[data-state="error"] .otp-box { border-color: #c4553b; background: #fbece7; color: #7d2c1c; }
+html[data-theme="dark"] .otp[data-state="error"] .otp-box { background: #3b231d; color: #f6c1b2; }
+@keyframes otp-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.otp:is([data-state="checking"], [data-state="merging"], [data-state="sealed"]) .otp-input { pointer-events: none; }
+
+@media (max-width: 360px) { .otp { --otp-gap: 6px; height: 52px; } .otp-box { font-size: 1.3rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-box, .otp-seal svg, .otp-seal path { transition: none !important; }
+  .otp-box.is-filled, .otp[data-state="error"] .otp-boxes, .otp[data-state="sealed"] .otp-seal svg { animation: none; }
+  .otp[data-state="checking"] .otp-box::before { animation-duration: 2.4s; }
 }
