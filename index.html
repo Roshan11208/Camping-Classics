@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-accounts-4">
+<html lang="en" data-release="camping-classics-app-1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +12,12 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="theme-color" content="#163e32" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=2"></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-1" integrity="sha384-HCcGL2KRJx9jLBbRTe+vfQJA84Y/c8TZblqe+t7KR6cVgdWyG3IaRFZFtw14q7q7"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=2"><link rel="stylesheet" href="app.css?v=1"><link rel="stylesheet" href="app.css?v=1"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
     <div class="nav sidebar-nav-wrap">
+      <span class="app-title" id="appTitle" aria-hidden="true">Home</span>
       <a class="brand sidebar-brand" href="#home" aria-label="Camping Classics home">
         <span class="brand-short"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></span>
         <span class="brand-full">Camping Classics</span>
@@ -50,7 +51,24 @@
   </header>
 
   <main>
-    <section class="hero trip-welcome" id="home">
+    <div class="plan-switch" data-screen="plan" role="tablist" aria-label="Plan steps">
+      <span class="plan-switch-thumb" aria-hidden="true"></span>
+      <a href="#planner" role="tab" aria-selected="true" data-plan-step="planner">Details</a>
+      <a href="#checklist" role="tab" aria-selected="false" data-plan-step="checklist">Packing</a>
+    </div>
+    <nav class="more-menu" data-screen="more" aria-label="More">
+      <h1 class="more-title">More</h1>
+      <div class="more-group">
+        <a href="#guides"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg></span><span>Camping guides</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <a href="#games"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></span><span>Camping games</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="more-group">
+        <button type="button" id="moreFeedback"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><span>Send feedback</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <a href="privacy.html"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span><span>Privacy policy</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <a href="terms.html"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span><span>Terms of use</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+      </div>
+    </nav>
+    <section class="hero trip-welcome" id="home" data-screen="home">
       <div class="container hero-grid">
         <div class="welcome-copy"><p class="eyebrow">Camping Classics</p>
           <h1>Your next campout<br><em>starts here.</em></h1>
@@ -65,12 +83,12 @@
         </div>
       </div>
     </section>
-    <nav class="container dashboard-shortcuts" aria-label="Trip tools">
+    <nav class="container dashboard-shortcuts" aria-label="Trip tools" data-screen="home">
 <a href="#checklist"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4"/></svg></span><span><strong>Packing checklist</strong><small id="dashboardPacking">View your packing list</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
 <a href="#saved-trips"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span><span><strong>Saved trips</strong><small id="dashboardTrips">Trips on this device</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
 <a href="#camp-finder"><span class="shortcut-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></span><span><strong>Camp finder</strong><small>Explore the map</small></span><span class="shortcut-arrow" aria-hidden="true">›</span></a>
     </nav>
-    <section class="section" id="planner">
+    <section class="section" id="planner" data-screen="plan">
       <div class="container">
         <div class="section-heading">
           <h2>Trip planner</h2>
@@ -157,7 +175,7 @@
       </div>
     </section>
 
-    <section class="section" id="checklist">
+    <section class="section" id="checklist" data-screen="plan">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Packing Checklist</p>
@@ -290,7 +308,7 @@
       </div>
     </section>
 
-    <section class="section" id="saved-trips">
+    <section class="section" id="saved-trips" data-screen="trips">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Saved Trips</p>
@@ -318,7 +336,7 @@
       </div>
     </section>
 
-    <section class="section" id="guides" aria-labelledby="guidesTitle">
+    <section class="section" id="guides" aria-labelledby="guidesTitle" data-screen="more">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Beginner Guides</p>
@@ -400,7 +418,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="games" aria-labelledby="gamesTitle">
+    <section class="section alt" id="games" aria-labelledby="gamesTitle" data-screen="more">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Camping Games</p>
@@ -572,7 +590,7 @@
       </div>
     </section>
 
-    <section class="section camp-finder-section" id="camp-finder">
+    <section class="section camp-finder-section" id="camp-finder" data-screen="camps">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Camp Finder</p>
@@ -635,7 +653,7 @@
       </div>
     </section>
 
-    <section class="cta">
+    <section class="cta" data-screen="home">
       <div class="container cta-inner">
         <div>
           <p class="eyebrow">Camping Classics</p>
@@ -647,7 +665,15 @@
 
   </main>
 
-  <footer>
+  <nav class="tab-bar" id="tabBar" aria-label="App sections">
+      <a class="tab" href="#home" data-tab="home"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a class="tab" href="#planner" data-tab="plan"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M7 3.5h10a2 2 0 0 1 2 2V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5.5a2 2 0 0 1 2-2z"/><path d="M9 9.5l1.5 1.5L13.5 8M9 15.5l1.5 1.5 3-3M15.5 10h.01M15.5 16h.01"/></svg><span>Plan</span></a>
+      <a class="tab" href="#saved-trips" data-tab="trips"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2a.5.5 0 0 1-.8.4L12 17l-5.7 4.1a.5.5 0 0 1-.8-.4V4.5a1 1 0 0 1 1-1z"/></svg><span>Trips</span></a>
+      <a class="tab" href="#camp-finder" data-tab="camps"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M3.5 20.5L12 4l8.5 16.5z"/><path d="M9.5 20.5L12 15l2.5 5.5"/></svg><span>Camps</span></a>
+      <a class="tab" href="#guides" data-tab="more"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>More</span></a>
+  </nav>
+
+  <footer data-screen="more">
     <div class="container">
       <div class="footer-overview">
         <section aria-labelledby="campingOverviewHeading">
@@ -1054,8 +1080,9 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-EHusf9lwfp7b4r5T9yF6M75iXv0ewR4CdWiBQvosKxONC0pZj47g/7clyVh06b4k"></script>
-  <script src="script.js?v=accounts-1" integrity="sha384-iqnro1GtKr4VIKddykAWDo7s+rNuh3ckoIrQLOvoLbA0kA4B8nERSUKSrWgngiNF"></script>
+  <script src="accounts.js?v=2" integrity="sha384-YSqGOLKKuupgKuRq+XRKzC5Whf3ixhQcis3pRLvkLLDYjC5ex/mi5dPqAUb1oyUh"></script>
+  <script src="script.js?v=accounts-1" integrity="sha384-Fha8dZN0sx/c0WQdNxyxxQjCQZHbkWoBtia9YAra2wsHUUr3T6QOJV5VmFHdl6n7"></script>
+  <script src="app-shell.js?v=1" integrity="sha384-hUGsLl33FAJIo4xsLWN1Gze2Zr5mPeMGdl0arbk9SMTSJqR0IElP5WCIDlnxIfhS"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
   <script src="hero-photos.js?v=consent-20261126" integrity="sha384-hOeYdmnxlT+uD8H9s1/f8mwhzp0brtG8g5QaauHmsoy6MTOMepWOikxpxbe9y5M5"></script>

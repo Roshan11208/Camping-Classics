@@ -1123,7 +1123,9 @@
       });
       $("#accountViewTrips").addEventListener("click", () => {
         closeDialog(accountDialog);
-        const section = document.getElementById($("#accountViewTrips").dataset.target || "saved-trips");
+        const target = $("#accountViewTrips").dataset.target || "saved-trips";
+        if (window.AppShell && window.AppShell.isPhone()) { setTimeout(() => window.AppShell.go(target), 180); return; }
+        const section = document.getElementById(target);
         if (section) setTimeout(() => section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 200);
       });
 

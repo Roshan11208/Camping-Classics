@@ -3111,6 +3111,7 @@ function animateSectionArrival(section) {
 }
 
 function showChecklistSection() {
+  if (window.AppShell) window.AppShell.reveal("checklist");
   const section = document.getElementById("checklist");
   section.scrollIntoView({behavior: "instant", block: "start"});
   animateSectionArrival(section);

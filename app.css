@@ -1,0 +1,299 @@
+/* Camping Classics: phone app layout and refined dark mode.
+   Loaded last; desktop layout is unchanged apart from the dark colors. */
+
+/* ---------- Dark mode: layered greens instead of one flat tone ---------- */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1210;          /* page */
+    --surface: #151b18;     /* cards, sheets */
+    --alt: #1c2420;         /* chips, tracks, quiet fills */
+    --text: #ecf2ee;
+    --muted: #9aa8a0;
+    --primary: #8fd3ad;     /* links, highlights */
+    --primary-dark: #b2e4c7;
+    --border: #27312c;
+    --accent: #e6bb71;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  html[data-theme="dark"] body { background: var(--bg); }
+  html[data-theme="dark"] .section.alt,
+  html[data-theme="dark"] .camp-finder-section { background: #101613; }
+  html[data-theme="dark"] :is(.btn.primary, .feedback-fab) { background: #2e7553; border-color: #2e7553; color: #fff; }
+  html[data-theme="dark"] :is(.btn.primary, .feedback-fab):hover { background: #358a61; border-color: #358a61; }
+  html[data-theme="dark"] .cta { background: linear-gradient(135deg, #17392b, #0f241c); color: #fff; }
+  html[data-theme="dark"] :is(.planner-form input, .planner-form select, .camp-search-form input, .packing-search input,
+    .day-plan-card input, .day-plan-card textarea, .excel-file-label input) {
+    background: #0f1512;
+    border-color: #2c3731;
+  }
+  html[data-theme="dark"] :is(.btn.secondary, .btn.light) { background: var(--alt); border-color: #2c3731; color: var(--text); }
+  html[data-theme="dark"] :is(.btn.secondary, .btn.light):hover { background: #232d28; }
+}
+
+/* ---------- Pieces that only exist on phones ---------- */
+.tab-bar,
+.plan-switch,
+.more-menu,
+.app-title { display: none; }
+
+@media (max-width: 900px) {
+  :root {
+    --topbar-h: 52px;
+    --tabbar-h: 50px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --bar-glass: rgba(247, 244, 236, .78);
+    --bar-line: rgba(30, 44, 36, .14);
+    --tab-idle: #5f6b65;
+  }
+  html[data-theme="dark"] {
+    --bar-glass: rgba(16, 22, 19, .78);
+    --bar-line: rgba(255, 255, 255, .09);
+    --tab-idle: #8b968f;
+  }
+
+  body { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px); overscroll-behavior-y: none; }
+
+  /* One screen at a time */
+  html[data-screen="home"] main > [data-screen]:not([data-screen="home"]),
+  html[data-screen="plan"] main > [data-screen]:not([data-screen="plan"]),
+  html[data-screen="trips"] main > [data-screen]:not([data-screen="trips"]),
+  html[data-screen="camps"] main > [data-screen]:not([data-screen="camps"]),
+  html[data-screen="more"] main > [data-screen]:not([data-screen="more"]),
+  html[data-screen]:not([data-screen="more"]) body > footer { display: none !important; }
+  html[data-screen="plan"] main > .plan-switch { display: grid; }
+  html[data-screen="more"] main > .more-menu { display: block; }
+
+  /* ---- Top bar: frosted, title of the current screen ---- */
+  .site-header.sidebar-header {
+    position: sticky;
+    top: 0;
+    z-index: 800;
+    height: auto;
+    padding-top: var(--safe-top);
+    border-bottom: .5px solid transparent;
+    background: var(--bar-glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: none;
+    transition: border-color .2s ease;
+  }
+  body.is-scrolled .site-header.sidebar-header { border-bottom-color: var(--bar-line); }
+  .sidebar-nav-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    height: var(--topbar-h);
+    margin: 0;
+    padding: 0 12px 0 14px;
+  }
+  .sidebar-nav-wrap .menu-btn,
+  .sidebar-nav-wrap #navMenu,
+  .sidebar-nav-wrap .brand-full { display: none !important; }
+  .sidebar-nav-wrap .sidebar-brand { order: 0; display: flex; align-items: center; padding: 0; }
+  .sidebar-nav-wrap .brand-short {
+    display: grid !important;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #163e32;
+    color: #f2d28b;
+  }
+  .sidebar-nav-wrap .brand-short svg { width: 19px; height: 19px; }
+  .app-title {
+    display: block;
+    order: 1;
+    margin-right: auto;
+    color: var(--text);
+    font-size: 1.06rem;
+    font-weight: 750;
+    letter-spacing: -.015em;
+  }
+  .sidebar-nav-wrap .theme-control {
+    order: 2;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+  }
+  .sidebar-nav-wrap .theme-control:active { background: var(--alt); }
+  .sidebar-nav-wrap .theme-control svg { width: 20px; height: 20px; }
+  .sidebar-nav-wrap .account-button { order: 3; width: 36px; height: 36px; margin: 0; }
+  .sidebar-nav-wrap .account-button .account-avatar { width: 32px; height: 32px; font-size: .72rem; }
+  .sidebar-nav-wrap .account-signin-icon { width: 36px; height: 36px; padding: 7px; border: 0; border-radius: 50%; background: transparent; color: var(--text); }
+  .sidebar-nav-wrap .account-button.is-signed-in::after { right: 0; bottom: 0; border-color: var(--bg); }
+
+  /* ---- Bottom tab bar: frosted glass, Apple style ---- */
+  .tab-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 850;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0 6px var(--safe-bottom);
+    border-top: .5px solid var(--bar-line);
+    background: var(--bar-glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: var(--tabbar-h);
+    color: var(--tab-idle);
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .tab svg { transition: transform .15s ease; }
+  .tab .tab-fill { fill: currentColor; fill-opacity: 0; transition: fill-opacity .2s ease; }
+  .tab[aria-current="page"] { color: var(--primary); }
+  .tab[aria-current="page"] .tab-fill { fill-opacity: .18; }
+  html[data-theme="dark"] .tab[aria-current="page"] .tab-fill { fill-opacity: .24; }
+  .tab:active svg { transform: scale(.9); }
+  .tab:focus-visible { outline: 3px solid #bb882c; outline-offset: -4px; border-radius: 12px; }
+
+  /* Floating things sit above the tab bar */
+  .feedback-fab { display: none !important; }
+  .account-toast { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px) !important; }
+  .undo-toast,
+  .site-update-prompt,
+  #cookiesPanel { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px) !important; }
+
+  /* ---- Plan screen: Details | Packing ---- */
+  .plan-switch {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--safe-top) + 8px);
+    z-index: 60;
+    grid-template-columns: 1fr 1fr;
+    width: min(92%, 420px);
+    margin: 10px auto 0;
+    padding: 2px;
+    border-radius: 10px;
+    background: rgba(118, 118, 128, .14);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  html[data-theme="dark"] .plan-switch { background: rgba(118, 118, 128, .26); }
+  .plan-switch a {
+    position: relative;
+    z-index: 1;
+    padding: 7px 0;
+    color: var(--text);
+    font-size: .86rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .plan-switch a[aria-selected="false"] { color: var(--muted); }
+  .plan-switch-thumb {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .04);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+  }
+  html[data-theme="dark"] .plan-switch-thumb { background: #3a4540; }
+  .plan-switch[data-step="checklist"] .plan-switch-thumb { transform: translateX(100%); }
+  .plan-switch a:focus-visible { outline: 3px solid #bb882c; outline-offset: -2px; border-radius: 8px; }
+  html[data-screen="plan"] :is(#planner, #checklist) { scroll-margin-top: calc(var(--topbar-h) + var(--safe-top) + 52px); }
+
+  /* ---- More screen: a grouped list like iOS Settings ---- */
+  .more-menu { padding: 6px 4% 4px; }
+  .more-title { margin: 6px 4px 14px; font-size: 2rem; line-height: 1.1; letter-spacing: -.03em; }
+  .more-group {
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .more-group > :is(a, button) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: .98rem;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .more-group > :is(a, button):active { background: var(--alt); }
+  .more-group > :is(a, button) + :is(a, button)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 56px;
+    height: 1px;
+    background: var(--border);
+  }
+  .more-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #285943;
+    color: #fff;
+  }
+  html[data-theme="dark"] .more-icon { background: #2e7553; }
+  .more-icon svg { width: 18px; height: 18px; }
+  .more-chev { margin-left: auto; color: var(--muted); opacity: .7; }
+  .more-group > :is(a, button):focus-visible { outline: 3px solid #bb882c; outline-offset: -3px; }
+
+  /* ---- Calmer spacing inside screens ---- */
+  html[data-screen] main > .section { padding-top: 22px; padding-bottom: 30px; }
+  html[data-screen="plan"] main > #planner { padding-top: 14px; }
+  html[data-screen="more"] main > .section { scroll-margin-top: calc(var(--topbar-h) + var(--safe-top) + 8px); }
+  html[data-screen] :is(#saved-trips, #camp-finder) { scroll-margin-top: calc(var(--topbar-h) + var(--safe-top)); }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .plan-switch-thumb, .tab svg, .tab .tab-fill, .site-header.sidebar-header { transition: none; }
+}
+
+@media print {
+  .tab-bar, .plan-switch, .more-menu { display: none !important; }
+}
+
+/* The Plan tab already does what the home banner offers */
+@media (max-width: 900px) {
+  html[data-screen] main > .cta { display: none !important; }
+}
+
+/* Desktop sidebar in dark mode: match the new layers */
+@media screen and (min-width: 901px) {
+  html[data-theme="dark"] .site-header.sidebar-header { background: #111814; border-right: 1px solid var(--border); }
+  html[data-theme="dark"] .sidebar-nav a:hover,
+  html[data-theme="dark"] .sidebar-nav-wrap .account-button:hover { background: #1c2621; }
+}
