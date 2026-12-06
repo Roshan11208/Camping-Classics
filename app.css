@@ -1,6 +1,9 @@
 /* Camping Classics: phone app layout and refined dark mode.
    Loaded last; desktop layout is unchanged apart from the dark colors. */
 
+/* The page color reaches every edge, so Safari tints its bars to match */
+html { background: var(--bg); }
+
 /* ---------- Dark mode: layered greens instead of one flat tone ---------- */
 @media screen {
   html[data-theme="dark"] {

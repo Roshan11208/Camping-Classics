@@ -12,7 +12,7 @@
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Switch to light mode" : "Switch to dark mode";
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#101b17" : "#163e32");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0d1210" : "#f7f4ec");
   }
   apply(readTheme());
   window.addEventListener("storage", event => {
