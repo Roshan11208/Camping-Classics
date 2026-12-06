@@ -717,31 +717,80 @@ html[data-theme="dark"] .account-tab#accountTabSignup[aria-selected="true"] { ba
   list-style: none;
 }
 .account-progress li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 10px;
-  border-top: 3px solid var(--border);
+  padding-top: 13px;
   color: var(--muted);
   font-size: .8rem;
   font-weight: 650;
 }
+/* The bar: a grey track with a green fill on top */
+.account-progress li::before,
+.account-progress li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+}
+.account-progress li::before { right: 0; background: var(--border); }
+.account-progress li::after { width: 0; background: var(--primary); }
 .account-progress span {
   display: grid;
   place-items: center;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--alt);
   font-size: .72rem;
+  font-weight: 750;
 }
-.account-progress li.is-current { border-top-color: var(--acct-ember); color: var(--text); }
-.account-progress li.is-current span { background: var(--acct-ember); color: var(--acct-forest); }
-.account-progress li.is-done { border-top-color: var(--primary); color: var(--text); }
+
+/* Done: solid green, fills in when the step appears */
+.account-progress li.is-done { color: var(--text); }
+.account-progress li.is-done::after { width: 100%; animation: acct-fill .55s var(--acct-ease) both; }
 .account-progress li.is-done span { background: var(--primary); color: #fff; font-size: 0; }
-.account-progress li.is-done span::before { content: "\2713"; font-size: .72rem; }
+.account-progress li.is-done span::before { content: "\2713"; font-size: .74rem; font-weight: 800; }
 html[data-theme="dark"] .account-progress li.is-done span { color: #10241b; }
+@keyframes acct-fill { from { width: 0; } }
+
+/* Current: a light sweeps along the bar and the number gently pulses */
+.account-progress li.is-current { color: var(--text); }
+.account-progress li.is-current::after {
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--primary) 45%, var(--primary) 55%, transparent 100%) no-repeat;
+  background-size: 45% 100%;
+  animation: acct-sweep 1.8s ease-in-out .35s infinite;
+  opacity: .9;
+}
+.account-progress li.is-current span {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--primary);
+  animation: acct-ring 1.8s ease-out .35s infinite;
+}
+@keyframes acct-sweep {
+  0% { background-position: -80% 0; }
+  100% { background-position: 180% 0; }
+}
+@keyframes acct-ring {
+  0% { box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 0 rgba(33, 96, 71, .35); }
+  70%, 100% { box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 7px rgba(33, 96, 71, 0); }
+}
+html[data-theme="dark"] .account-progress li.is-current span { animation-name: acct-ring-dark; }
+@keyframes acct-ring-dark {
+  0% { box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 0 rgba(149, 217, 178, .35); }
+  70%, 100% { box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 7px rgba(149, 217, 178, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-progress li::after,
+  .account-progress li.is-current span { animation: none !important; }
+  .account-progress li.is-current::after { width: 50%; background: var(--primary); background-size: auto; }
+}
 .account-signin .account-step[data-for="verify"] .account-progress { margin-bottom: 8px; }
 
 .account-signup-note { margin: 8px 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
