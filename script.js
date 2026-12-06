@@ -2136,6 +2136,18 @@ function milesBetween(lat1, lon1, lat2, lon2) {
   return 2 * earthRadiusMiles * Math.asin(Math.sqrt(a));
 }
 
+// Distances are stored in miles; show them in the unit picked in Settings.
+function distanceUnit() {
+  try { return localStorage.getItem("camping-classics-units") === "km" ? "km" : "mi"; }
+  catch { return "mi"; }
+}
+function formatDistance(miles) {
+  return distanceUnit() === "km" ? (miles * 1.609344).toFixed(1) + " km" : miles.toFixed(1) + " mi";
+}
+function searchRadiusText() {
+  return distanceUnit() === "km" ? "about 65 km" : "about 40 miles";
+}
+
 async function geocodeLocation(locationText) {
   const cleaned = locationText.trim();
 
@@ -2412,7 +2424,9 @@ function safeExternalUrl(value) {
   }
 }
 
+let lastCampRender = null;
 function renderCampList(camps, label) {
+  lastCampRender = [camps, label];
   showCampResults.hidden = true;
   campResults.hidden = false;
   campResultsTitle.textContent = `Closest campgrounds near ${label}`;
@@ -2461,7 +2475,7 @@ function renderCampList(camps, label) {
         <div class="camp-result-info">
           <h4>${escapeHtml(camp.name)}</h4>
           <div class="camp-result-meta">
-            <span class="camp-distance">${camp.distance.toFixed(1)} mi away</span>
+            <span class="camp-distance">${formatDistance(camp.distance)} away</span>
             <span>${escapeHtml(camp.typeLabel)}</span>
             ${addressHtml}
           </div>
@@ -2542,10 +2556,10 @@ function plotCampgrounds(camps) {
     directions.textContent = "Open in Google Maps";
     directions.target = "_blank";
     directions.rel = "noopener noreferrer";
-    detail.append(name, document.createElement("br"), camp.distance.toFixed(1) + " mi from search center", document.createElement("br"), directions);
+    detail.append(name, document.createElement("br"), formatDistance(camp.distance) + " from search center", document.createElement("br"), directions);
     const preview = document.createElement("div");
     preview.append(name.cloneNode(true), document.createElement("br"),
-      camp.typeLabel + " · " + camp.distance.toFixed(1) + " mi away");
+      camp.typeLabel + " · " + formatDistance(camp.distance) + " away");
     if (camp.address) preview.append(document.createElement("br"), camp.address);
     const marker = L.marker([camp.lat, camp.lon], {icon, alt: camp.name})
       .bindPopup(detail)
@@ -2643,8 +2657,8 @@ async function findNearbyCamps(lat, lon, label, waitBeforeSearch = false) {
 
   finderStatus.textContent =
     camps.length > 0
-      ? `Found ${camps.length} campground listings within about 40 miles of ${label}.`
-      : `No campground listings were found within about 40 miles of ${label}.`;
+      ? `Found ${camps.length} campground listings within ${searchRadiusText()} of ${label}.`
+      : `No campground listings were found within ${searchRadiusText()} of ${label}.`;
 
   renderCampList(camps, label);
 }
@@ -3127,6 +3141,13 @@ document.addEventListener("click", event => {
 
 
 // Bridge used by accounts.js: refresh after sync, and finish what a visitor started before signing in.
+function applyDistanceUnit() {
+  document.querySelectorAll("[data-radius]").forEach(node => { node.textContent = searchRadiusText(); });
+  if (lastCampRender && !campResults.hidden) renderCampList(...lastCampRender);
+}
+document.addEventListener("camp-units", applyDistanceUnit);
+applyDistanceUnit();
+
 window.CampApp = {
   onTripsChanged() {
     renderSavedTrips();
@@ -3141,5 +3162,31 @@ window.CampApp = {
       pendingSharedTrip = action.trip;
       saveSharedTripToAccount();
     }
-  }
+  },
+  // Used by the camp tools (share, calendar, sun & moon, recipes)
+  currentTrip() {
+    const settings = normalizePlannerSettings(collectPlannerSettings());
+    const stats = checklistProgressStats();
+    return Object.assign({}, settings, { packed: stats.checked, total: stats.total });
+  },
+  addPackingItems(labels, category) {
+    const group = category || "Food & Water";
+    if (!currentChecklist[group]) currentChecklist[group] = [];
+    let added = 0;
+    labels.forEach(raw => {
+      const label = String(raw).trim().slice(0, 80);
+      if (!label) return;
+      const exists = currentChecklist[group].some(item => item.label.trim().toLowerCase() === label.toLowerCase());
+      if (exists) return;
+      currentChecklist[group].push(createChecklistItem(label, 0, false, true));
+      added += 1;
+    });
+    if (added) {
+      renderChecklist();
+      updatePlannerPreview();
+      renderSavedTrips();
+    }
+    return added;
+  },
+  geocode: geocodeLocation
 };

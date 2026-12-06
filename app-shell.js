@@ -9,7 +9,7 @@
     plan: { title: "Plan", ids: ["planner", "checklist"] },
     trips: { title: "Trips", ids: ["saved-trips"] },
     camps: { title: "Camps", ids: ["camp-finder"] },
-    more: { title: "More", ids: ["guides", "games"] }
+    more: { title: "More", ids: ["more", "games", "guides", "camp-tools"] }
   };
   const idToScreen = {};
   Object.entries(SCREENS).forEach(([screen, info]) => info.ids.forEach(id => { idToScreen[id] = screen; }));

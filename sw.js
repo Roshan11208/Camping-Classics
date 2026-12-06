@@ -1,10 +1,10 @@
-const CACHE_NAME = "camping-classics-app-2";
+const CACHE_NAME = "camping-classics-app-3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./dashboard.css?v=2",
   "./theme.css?v=toggle-1",
-  "./theme.js?v=toggle-2",
+  "./theme.js?v=toggle-3",
   "./vendor/leaflet.min.js",
   "./vendor/leaflet.css",
   "./privacy.html",
@@ -19,8 +19,10 @@ const CORE_ASSETS = [
   "./accounts.js?v=2",
   "./account.css?v=2",
   "./app.css?v=2",
-  "./app-shell.js?v=1",
-  "./script.js?v=accounts-1",
+  "./app-shell.js?v=2",
+  "./tools.js?v=2",
+  "./tools.css?v=2",
+  "./script.js?v=tools-1",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",

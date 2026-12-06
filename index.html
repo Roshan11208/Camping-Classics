@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-release="camping-classics-app-2">
+<html lang="en" data-release="camping-classics-app-3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="theme-color" content="#f7f4ec" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e32'/%3E%3Cpath d='M5 25L16 6L27 25ZM12 25L16 17L20 25' fill='none' stroke='%23f0b95a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-2" integrity="sha384-31HTNc6F2n23AfIBoY5foAGHOBp+hPbj0sGIRIy8pfjCvBZAFnPmdnuPGpbGYQVd"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=2"><link rel="stylesheet" href="app.css?v=2"><link rel="stylesheet" href="app.css?v=2"></head>
+<link rel="stylesheet" href="theme.css?v=toggle-1"><script src="theme.js?v=toggle-3" integrity="sha384-Vq8lkzt8dgNnUPsOAogdgVgssMCr66M/zf7wriTbAJaNlzVdw2ois2TwxfJi/Lbp"></script><link rel="stylesheet" href="dashboard.css?v=2"><link rel="stylesheet" href="account.css?v=2"><link rel="stylesheet" href="app.css?v=2"><link rel="stylesheet" href="tools.css?v=2"></head>
 <body>
 <a class="skip-link" href="#planner">Skip to trip planner</a>
   <header class="site-header sidebar-header" id="sidebarHeader">
@@ -46,8 +46,10 @@
         <a href="#planner"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l9-16 9 16H3zm6 0 3-6 3 6"/></svg></span><span class="nav-label">Trip Planner</span></a>
         <a href="#checklist"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4"/></svg></span><span class="nav-label">Checklist</span></a>
         <a href="#saved-trips"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span><span class="nav-label">Saved Trips</span></a>
-        <a href="#guides"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></svg></span><span class="nav-label">Guides</span></a>
+        <a href="#camp-tools"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.3-.7-.7-2.3z"/></svg></span><span class="nav-label">Camp tools</span></a>
         <a href="#games"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 8h1M15 15h1M11.5 11.5h1"/></svg></span><span class="nav-label">Games</span></a>
+        <a href="#guides"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></svg></span><span class="nav-label">Guides</span></a>
+        
         <a href="#camp-finder"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></span><span class="nav-label">Camp Finder</span></a>
       </nav>
 </div>
@@ -59,16 +61,25 @@
       <a href="#planner" role="tab" aria-selected="true" data-plan-step="planner">Details</a>
       <a href="#checklist" role="tab" aria-selected="false" data-plan-step="checklist">Packing</a>
     </div>
-    <nav class="more-menu" data-screen="more" aria-label="More">
+    <nav class="more-menu" id="more" data-screen="more" aria-label="More">
       <h1 class="more-title">More</h1>
+      <h2 class="more-label">Around camp</h2>
       <div class="more-group">
-        <a href="#guides"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg></span><span>Camping guides</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
-        <a href="#games"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></span><span>Camping games</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <a href="#games"><span class="more-icon is-ember"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></span><span>Camping games</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <button type="button" data-tool="recipes"><span class="more-icon is-amber"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 2.6 4.5 4.2 4.5 8.3a4.5 4.5 0 0 1-9 0c0-1.9.9-3.2 2-4.2.1 1.7.9 2.8 2 3.1-.4-2.6-.6-4.8.5-7.2z"/><path d="M5 21h14"/></svg></span><span>Campfire recipes</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <a href="#guides"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg></span><span>Beginner guides</span><span class="more-detail"><span id="moreGuidesRead"></span></span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+      </div>
+      <h2 class="more-label">Trip tools</h2>
+      <div class="more-group">
+        <button type="button" data-tool="share"><span class="more-icon is-sky"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span>Share my trip plan</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <button type="button" data-tool="calendar"><span class="more-icon is-rose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span><span>Add trip to calendar</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <button type="button" data-tool="sky"><span class="more-icon is-night"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8 8 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11z"/></svg></span><span>Sun &amp; moon</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
       </div>
       <div class="more-group">
-        <button type="button" id="moreFeedback"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><span>Send feedback</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
-        <a href="privacy.html"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span><span>Privacy policy</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
-        <a href="terms.html"><span class="more-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span><span>Terms of use</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <button type="button" data-tool="settings"><span class="more-icon is-slate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span>Settings</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <button type="button" id="moreFeedback"><span class="more-icon is-slate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><span>Send feedback</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <a href="privacy.html"><span class="more-icon is-slate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span><span>Privacy policy</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
+        <a href="terms.html"><span class="more-icon is-slate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span><span>Terms of use</span><svg class="more-chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a>
       </div>
     </nav>
     <section class="hero trip-welcome" id="home" data-screen="home">
@@ -339,89 +350,24 @@
       </div>
     </section>
 
-    <section class="section" id="guides" aria-labelledby="guidesTitle" data-screen="more">
+    <section class="section alt" id="camp-tools" aria-labelledby="campToolsTitle" data-screen="more">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Beginner Guides</p>
-          <h2 id="guidesTitle">Camping basics in simple language</h2>
-          <p>A little know-how for a more comfortable first trip.</p>
+          <p class="eyebrow">Camp Tools</p>
+          <h2 id="campToolsTitle">Handy extras for your trip</h2>
+          <p>Share your plan, check the sky, and cook something good over the fire.</p>
         </div>
-        <div class="card-browser" data-card-browser>
-          <div class="browse-toolbar" hidden>
-            <p class="browse-hint" id="guidesHint"><span class="browse-hint-touch">Swipe left or right to explore</span><span class="browse-hint-desktop">Use the arrows to explore</span></p>
-            <div class="browse-controls">
-              <p class="browse-count" role="status" aria-live="polite" aria-atomic="true"></p>
-              <button class="browse-arrow browse-previous" type="button" aria-label="Previous guides" aria-controls="guideGrid" aria-disabled="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-              <button class="browse-arrow browse-next" type="button" aria-label="Next guides" aria-controls="guideGrid"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-            </div>
-          </div>
-          <div class="browse-track" id="guideGrid" aria-label="Camping guides">
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">⛺</span><span class="browse-number" aria-hidden="true">01</span></div>
-            <h3>Setting Up Camp</h3>
-            <p class="browse-summary">Choose a flat spot, settle in before dark, and give everything a place.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about Setting Up Camp">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Use the designated tent area and look for a flat spot. Avoid low spots where rainwater collects.</li><li>Put up your tent before dark so you have time to check the setup instructions.</li><li>Arrange your sleeping gear, then give shoes, lights, and bags a place you can find easily.</li></ol></div>
-            </details>
-          </article>
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🌧️</span><span class="browse-number" aria-hidden="true">02</span></div>
-            <h3>Preparing for Rain</h3>
-            <p class="browse-summary">Keep your sleeping space and spare clothes dry when the weather changes.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about Preparing for Rain">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Check the forecast before leaving and bring a rain jacket.</li><li>Keep spare clothes and sleeping gear in waterproof or sealed bags.</li><li>Set up your rainfly according to your tent instructions. Keep gear away from the tent walls and avoid low ground.</li></ol></div>
-            </details>
-          </article>
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🧭</span><span class="browse-number" aria-hidden="true">03</span></div>
-            <h3>Campground Basics</h3>
-            <p class="browse-summary">Know the rules, find the facilities, and be a considerate neighbor.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about Campground Basics">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Read the campground rules when you arrive, including quiet hours and any current fire restrictions.</li><li>Find the toilets, drinking-water point, and trash area. Let your group know where they are.</li><li>Keep your campsite tidy and give nearby campers space. Follow the campground’s food-storage instructions.</li></ol></div>
-            </details>
-          </article>
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🗑️</span><span class="browse-number" aria-hidden="true">04</span></div>
-            <h3>Leave No Trace</h3>
-            <p class="browse-summary">Enjoy your campsite and leave it ready for the next campers.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about Leave No Trace">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Bring trash bags and collect food scraps, wrappers, and other rubbish before you leave.</li><li>Stay on established paths and use designated camping areas to protect plants.</li><li>Leave rocks, plants, and natural objects where you find them. Give wildlife space and do not feed it.</li></ol></div>
-            </details>
-          </article>
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🔦</span><span class="browse-number" aria-hidden="true">05</span></div>
-            <h3>Nighttime Setup</h3>
-            <p class="browse-summary">Put the things you will need after dark within easy reach.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about Nighttime Setup">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Keep a flashlight or headlamp close to your sleeping spot and check that it works.</li><li>Put shoes and a warm layer where you can find them without emptying your bag.</li><li>Before dark, show everyone the path between your tent and the campground facilities. Keep paths clear of loose gear.</li></ol></div>
-            </details>
-          </article>
-          <article class="browse-card">
-            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🥾</span><span class="browse-number" aria-hidden="true">06</span></div>
-            <h3>What Beginners Forget</h3>
-            <p class="browse-summary">Do one last check for the small things that make a big difference.</p>
-            
-            <details class="browse-details">
-              <summary aria-label="Read more about What Beginners Forget">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Check your list for spare socks, weather-ready layers, and a backup light.</li><li>Bring drinking water, trash bags, and a simple first-aid kit.</li><li>Walk through a pretend day at camp: sleeping, eating, getting dressed, and cleaning up. Add anything you would reach for to your checklist.</li></ol></div>
-            </details>
-          </article>
-          </div>
+        <div class="tool-grid">
+          <button type="button" class="tool-tile" data-tool="share"><span class="more-icon is-sky"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="tool-tile-text"><strong>Share my trip plan</strong><small>Send where you’ll be and when you’ll be back.</small></span></button>
+          <button type="button" class="tool-tile" data-tool="calendar"><span class="more-icon is-rose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span><span class="tool-tile-text"><strong>Add trip to calendar</strong><small>Put the dates and a packing reminder on your calendar.</small></span></button>
+          <button type="button" class="tool-tile" data-tool="sky"><span class="more-icon is-night"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8 8 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11z"/></svg></span><span class="tool-tile-text"><strong>Sun &amp; moon</strong><small>Sunrise, sunset and moonlight for each night.</small></span></button>
+          <button type="button" class="tool-tile" data-tool="recipes"><span class="more-icon is-amber"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 2.6 4.5 4.2 4.5 8.3a4.5 4.5 0 0 1-9 0c0-1.9.9-3.2 2-4.2.1 1.7.9 2.8 2 3.1-.4-2.6-.6-4.8.5-7.2z"/><path d="M5 21h14"/></svg></span><span class="tool-tile-text"><strong>Campfire recipes</strong><small>Easy meals and treats, with ingredients for your list.</small></span></button>
+          <button type="button" class="tool-tile" data-tool="settings"><span class="more-icon is-slate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tool-tile-text"><strong>Settings</strong><small>Appearance and distance units.</small></span></button>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="games" aria-labelledby="gamesTitle" data-screen="more">
+    <section class="section" id="games" aria-labelledby="gamesTitle" data-screen="more">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Camping Games</p>
@@ -593,12 +539,94 @@
       </div>
     </section>
 
+    <section class="section alt" id="guides" aria-labelledby="guidesTitle" data-screen="more">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Beginner Guides</p>
+          <h2 id="guidesTitle">Camping basics in simple language</h2>
+          <p>A little know-how for a more comfortable first trip.</p>
+        </div>
+        <div class="card-browser" data-card-browser>
+          <div class="browse-toolbar" hidden>
+            <p class="browse-hint" id="guidesHint"><span class="browse-hint-touch">Swipe left or right to explore</span><span class="browse-hint-desktop">Use the arrows to explore</span></p>
+            <div class="browse-controls">
+              <p class="browse-count" role="status" aria-live="polite" aria-atomic="true"></p>
+              <button class="browse-arrow browse-previous" type="button" aria-label="Previous guides" aria-controls="guideGrid" aria-disabled="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+              <button class="browse-arrow browse-next" type="button" aria-label="Next guides" aria-controls="guideGrid"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="browse-track" id="guideGrid" aria-label="Camping guides">
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">⛺</span><span class="browse-number" aria-hidden="true">01</span></div>
+            <h3>Setting Up Camp</h3>
+            <p class="browse-summary">Choose a flat spot, settle in before dark, and give everything a place.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about Setting Up Camp">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Use the designated tent area and look for a flat spot. Avoid low spots where rainwater collects.</li><li>Put up your tent before dark so you have time to check the setup instructions.</li><li>Arrange your sleeping gear, then give shoes, lights, and bags a place you can find easily.</li></ol></div>
+            </details>
+          </article>
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🌧️</span><span class="browse-number" aria-hidden="true">02</span></div>
+            <h3>Preparing for Rain</h3>
+            <p class="browse-summary">Keep your sleeping space and spare clothes dry when the weather changes.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about Preparing for Rain">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Check the forecast before leaving and bring a rain jacket.</li><li>Keep spare clothes and sleeping gear in waterproof or sealed bags.</li><li>Set up your rainfly according to your tent instructions. Keep gear away from the tent walls and avoid low ground.</li></ol></div>
+            </details>
+          </article>
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🧭</span><span class="browse-number" aria-hidden="true">03</span></div>
+            <h3>Campground Basics</h3>
+            <p class="browse-summary">Know the rules, find the facilities, and be a considerate neighbor.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about Campground Basics">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Read the campground rules when you arrive, including quiet hours and any current fire restrictions.</li><li>Find the toilets, drinking-water point, and trash area. Let your group know where they are.</li><li>Keep your campsite tidy and give nearby campers space. Follow the campground’s food-storage instructions.</li></ol></div>
+            </details>
+          </article>
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🗑️</span><span class="browse-number" aria-hidden="true">04</span></div>
+            <h3>Leave No Trace</h3>
+            <p class="browse-summary">Enjoy your campsite and leave it ready for the next campers.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about Leave No Trace">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Bring trash bags and collect food scraps, wrappers, and other rubbish before you leave.</li><li>Stay on established paths and use designated camping areas to protect plants.</li><li>Leave rocks, plants, and natural objects where you find them. Give wildlife space and do not feed it.</li></ol></div>
+            </details>
+          </article>
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🔦</span><span class="browse-number" aria-hidden="true">05</span></div>
+            <h3>Nighttime Setup</h3>
+            <p class="browse-summary">Put the things you will need after dark within easy reach.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about Nighttime Setup">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Keep a flashlight or headlamp close to your sleeping spot and check that it works.</li><li>Put shoes and a warm layer where you can find them without emptying your bag.</li><li>Before dark, show everyone the path between your tent and the campground facilities. Keep paths clear of loose gear.</li></ol></div>
+            </details>
+          </article>
+          <article class="browse-card">
+            <div class="browse-card-top"><span class="browse-icon" aria-hidden="true">🥾</span><span class="browse-number" aria-hidden="true">06</span></div>
+            <h3>What Beginners Forget</h3>
+            <p class="browse-summary">Do one last check for the small things that make a big difference.</p>
+            
+            <details class="browse-details">
+              <summary aria-label="Read more about What Beginners Forget">Read more <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+              <div class="browse-details-body"><h4>Try these simple steps</h4><ol><li>Check your list for spare socks, weather-ready layers, and a backup light.</li><li>Bring drinking water, trash bags, and a simple first-aid kit.</li><li>Walk through a pretend day at camp: sleeping, eating, getting dressed, and cleaning up. Add anything you would reach for to your checklist.</li></ol></div>
+            </details>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section camp-finder-section" id="camp-finder" data-screen="camps">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Camp Finder</p>
           <h2>Find campgrounds near you</h2>
-          <p>Use your current location or enter a U.S. city or ZIP code. Camping Classics will list the closest campsites within about 40 miles.</p>
+          <p>Use your current location or enter a U.S. city or ZIP code. Camping Classics will list the closest campsites within <span data-radius>about 40 miles</span>.</p>
         </div>
 
         <div class="camp-finder-card">
@@ -650,7 +678,7 @@
           <div class="camp-list" id="campList"></div>
 
           <p class="camp-results-note">
-            Shows up to 5 nearby campground listings from OpenStreetMap within about 40 miles. Some campgrounds may not appear if they are missing from OpenStreetMap.
+            Shows up to 5 nearby campground listings from OpenStreetMap within <span data-radius>about 40 miles</span>. Some campgrounds may not appear if they are missing from OpenStreetMap.
           </p>
         </div>
       </div>
@@ -673,7 +701,7 @@
       <a class="tab" href="#planner" data-tab="plan"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M7 3.5h10a2 2 0 0 1 2 2V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5.5a2 2 0 0 1 2-2z"/><path d="M9 9.5l1.5 1.5L13.5 8M9 15.5l1.5 1.5 3-3M15.5 10h.01M15.5 16h.01"/></svg><span>Plan</span></a>
       <a class="tab" href="#saved-trips" data-tab="trips"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2a.5.5 0 0 1-.8.4L12 17l-5.7 4.1a.5.5 0 0 1-.8-.4V4.5a1 1 0 0 1 1-1z"/></svg><span>Trips</span></a>
       <a class="tab" href="#camp-finder" data-tab="camps"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M3.5 20.5L12 4l8.5 16.5z"/><path d="M9.5 20.5L12 15l2.5 5.5"/></svg><span>Camps</span></a>
-      <a class="tab" href="#guides" data-tab="more"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>More</span></a>
+      <a class="tab" href="#more" data-tab="more"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>More</span></a>
   </nav>
 
   <footer data-screen="more">
@@ -895,6 +923,133 @@
     <span class="feedback-fab-label">Give Feedback</span>
   </button>
 
+  <dialog class="sheet is-detail" id="gameSheet" aria-labelledby="gameSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="gameSheetTitle">Game</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <div id="gameSheetContent"></div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="addGameSheet" aria-labelledby="addGameSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="addGameSheetTitle">Add a game</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <form class="tool-form" id="addGameForm" novalidate>
+        <label class="field"><span>Game name</span><input id="gameName" maxlength="60" required autocomplete="off" placeholder="Ghost in the Graveyard"></label>
+        <fieldset class="field emoji-pick"><legend>Icon</legend><div class="emoji-row"><label><input type="radio" name="gameIcon" value="🎲" checked><span aria-hidden="true">🎲</span><span class="sr-only">Icon 1</span></label><label><input type="radio" name="gameIcon" value="🃏"><span aria-hidden="true">🃏</span><span class="sr-only">Icon 2</span></label><label><input type="radio" name="gameIcon" value="🎯"><span aria-hidden="true">🎯</span><span class="sr-only">Icon 3</span></label><label><input type="radio" name="gameIcon" value="🌙"><span aria-hidden="true">🌙</span><span class="sr-only">Icon 4</span></label><label><input type="radio" name="gameIcon" value="🏃"><span aria-hidden="true">🏃</span><span class="sr-only">Icon 5</span></label><label><input type="radio" name="gameIcon" value="🧩"><span aria-hidden="true">🧩</span><span class="sr-only">Icon 6</span></label><label><input type="radio" name="gameIcon" value="🎵"><span aria-hidden="true">🎵</span><span class="sr-only">Icon 7</span></label><label><input type="radio" name="gameIcon" value="🔦"><span aria-hidden="true">🔦</span><span class="sr-only">Icon 8</span></label></div></fieldset>
+        <div class="field-row">
+          <label class="field"><span>Players</span><input id="gamePlayers" maxlength="20" autocomplete="off" placeholder="4+"></label>
+          <label class="field"><span>Time</span><select id="gameTime"><option value="5">5 min</option><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+        </div>
+        <label class="field"><span>What you need</span><input id="gameBring" maxlength="80" autocomplete="off" placeholder="No equipment"></label>
+        <label class="field"><span>How to play</span><textarea id="gameSteps" rows="5" maxlength="1200" placeholder="Write one step on each line"></textarea></label>
+        <fieldset class="field"><legend>Good for</legend><div class="chip-row"><label class="chip-check"><input type="checkbox" name="gameTag" value="Kids"><span>Kids</span></label><label class="chip-check"><input type="checkbox" name="gameTag" value="Big group"><span>Big group</span></label><label class="chip-check"><input type="checkbox" name="gameTag" value="Night"><span>Night</span></label><label class="chip-check"><input type="checkbox" name="gameTag" value="No gear"><span>No gear</span></label></div></fieldset>
+        <p class="tool-status is-error" id="addGameStatus" aria-live="polite"></p>
+        <div class="tool-actions"><button class="btn primary" type="submit" id="addGameSave">Save game</button></div>
+        <p class="set-note">Your games are kept on this device.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="sheet is-detail" id="guideSheet" aria-labelledby="guideSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="guideSheetTitle">Guide</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <div id="guideSheetContent"></div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="settingsSheet" aria-labelledby="settingsSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="settingsSheetTitle">Settings</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <section class="set-group" aria-labelledby="setAppearance">
+        <h3 class="set-label" id="setAppearance">Appearance</h3>
+        <div class="appearance-picker" role="radiogroup" aria-labelledby="setAppearance">
+          <label class="appearance-opt"><input type="radio" name="appearance" value="light"><span class="appearance-art is-light" aria-hidden="true"><i></i><i></i><i></i></span><span class="appearance-name">Light</span></label>
+          <label class="appearance-opt"><input type="radio" name="appearance" value="dark"><span class="appearance-art is-dark" aria-hidden="true"><i></i><i></i><i></i></span><span class="appearance-name">Dark</span></label>
+          <label class="appearance-opt"><input type="radio" name="appearance" value="system"><span class="appearance-art is-auto" aria-hidden="true"><i></i><i></i><i></i></span><span class="appearance-name" id="appearanceAutoName">Match my phone</span></label>
+        </div>
+      </section>
+      <section class="set-group" aria-labelledby="setUnits">
+        <h3 class="set-label" id="setUnits">Distances</h3>
+        <div class="seg" role="radiogroup" aria-labelledby="setUnits">
+          <label><input type="radio" name="units" value="mi"><span>Miles</span></label>
+          <label><input type="radio" name="units" value="km"><span>Kilometers</span></label>
+        </div>
+        <p class="set-note">Used for campground distances in Camp finder.</p>
+      </section>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="shareSheet" aria-labelledby="shareSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="shareSheetTitle">Share my trip plan</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <p class="sheet-lede">Let someone at home know where you’ll be and when to expect you back.</p>
+      <form class="tool-form" id="shareForm" novalidate>
+        <label class="field"><span>Where you’ll be</span><input id="shareWhere" maxlength="120" autocomplete="off" placeholder="Campground, site number or trailhead"></label>
+        <div class="field-row">
+          <label class="field"><span>Leaving</span><input type="date" id="shareStart"></label>
+          <label class="field"><span>Coming back</span><input type="date" id="shareEnd"></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Back by</span><input type="time" id="shareTime" value="18:00"></label>
+          <label class="field"><span>People</span><input type="number" id="sharePeople" min="1" max="20" inputmode="numeric"></label>
+        </div>
+        <label class="field"><span>Notes <em>optional</em></span><textarea id="shareNotes" rows="2" maxlength="300" placeholder="Car, route, or who to call if we’re late"></textarea></label>
+        <div class="message-preview"><p class="set-label">Message</p><p id="sharePreview"></p></div>
+        <div class="tool-actions is-stacked">
+          <button type="button" class="btn primary" id="shareNative" hidden>Share…</button>
+          <div class="tool-actions-row">
+            <a class="btn secondary" id="shareText" href="sms:">Text</a>
+            <a class="btn secondary" id="shareEmail" href="mailto:">Email</a>
+            <button type="button" class="btn secondary" id="shareCopy">Copy</button>
+          </div>
+        </div>
+        <p class="tool-status" id="shareStatus" aria-live="polite"></p>
+        <p class="set-note">Camping Classics doesn’t save or send this. You choose who gets it.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="calendarSheet" aria-labelledby="calendarSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="calendarSheetTitle">Add trip to calendar</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <p class="sheet-lede">Your trip dates, plus a reminder to pack.</p>
+      <form class="tool-form" id="calendarForm" novalidate>
+        <label class="field"><span>Event name</span><input id="calTitle" maxlength="120" autocomplete="off"></label>
+        <div class="field-row">
+          <label class="field"><span>First day</span><input type="date" id="calStart"></label>
+          <label class="field"><span>Last day</span><input type="date" id="calEnd"></label>
+        </div>
+        <label class="field"><span>Location <em>optional</em></span><input id="calWhere" maxlength="120" autocomplete="off" placeholder="Campground name or address"></label>
+        <label class="field"><span>Packing reminder</span><select id="calReminder"><option value="1">The evening before</option><option value="2" selected>Two days before</option><option value="7">A week before</option><option value="0">No reminder</option></select></label>
+        <p class="tool-status" id="calStatus" aria-live="polite"></p>
+        <div class="tool-actions is-stacked">
+          <button type="submit" class="btn primary" id="calDownload">Add to Apple or Outlook Calendar</button>
+          <a class="btn secondary" id="calGoogle" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+        </div>
+        <p class="set-note">Google Calendar uses your usual reminders instead.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="skySheet" aria-labelledby="skySheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><h2 class="sheet-title" id="skySheetTitle">Sun &amp; moon</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <p class="sheet-lede">Sunrise, sunset and how bright the moon will be on each night of your trip.</p>
+      <form class="tool-form" id="skyForm" novalidate>
+        <div class="sky-where">
+          <button type="button" class="btn secondary" id="skyLocate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/></svg>Use my location</button>
+          <div class="sky-search"><label class="sr-only" for="skyPlace">U.S. city or ZIP code</label><input id="skyPlace" maxlength="80" autocomplete="off" placeholder="or a U.S. city or ZIP code"><button class="btn secondary" type="submit">Find</button></div>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>From</span><input type="date" id="skyStart"></label>
+          <label class="field"><span>To</span><input type="date" id="skyEnd"></label>
+        </div>
+        <p class="tool-status" id="skyStatus" aria-live="polite"></p>
+        <div class="sky-results" id="skyResults" hidden></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="recipesSheet" aria-labelledby="recipesSheetTitle">
+    <div class="sheet-head"><span class="sheet-grab" aria-hidden="true"></span><button class="sheet-back" type="button" hidden><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg><span>Recipes</span></button><h2 class="sheet-title" id="recipesSheetTitle">Campfire recipes</h2><button class="sheet-done" type="button" data-sheet-close>Done</button></div>
+    <div class="sheet-body">
+      <div id="recipeList" class="recipe-list"></div>
+      <div id="recipeDetail" class="recipe-detail" hidden></div>
+    </div>
+  </dialog>
   <div class="modal-backdrop" id="sharedTripModal" hidden>
     <div class="site-modal" role="dialog" aria-modal="true" aria-labelledby="sharedTripTitle">
       <button class="modal-close" id="closeSharedTripModal" type="button" aria-label="Close shared trip">×</button>
@@ -1084,8 +1239,9 @@
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
   <script src="accounts.js?v=2" integrity="sha384-YSqGOLKKuupgKuRq+XRKzC5Whf3ixhQcis3pRLvkLLDYjC5ex/mi5dPqAUb1oyUh"></script>
-  <script src="script.js?v=accounts-1" integrity="sha384-Fha8dZN0sx/c0WQdNxyxxQjCQZHbkWoBtia9YAra2wsHUUr3T6QOJV5VmFHdl6n7"></script>
-  <script src="app-shell.js?v=1" integrity="sha384-hUGsLl33FAJIo4xsLWN1Gze2Zr5mPeMGdl0arbk9SMTSJqR0IElP5WCIDlnxIfhS"></script>
+  <script src="script.js?v=tools-1" integrity="sha384-wkF2xo902zo32aJ9MN0WPoxKpuN9AYMEtXEphyjXHLORQFT1ScO+WyeMjvLsVHzZ"></script>
+  <script src="app-shell.js?v=2" integrity="sha384-Gog3GaH19scVWXI61/3owWZDahqF7494vfPpZUj7PYHkTvusuuO3NId91SWOWCNT"></script>
+  <script src="tools.js?v=2" integrity="sha384-iU2QTE/Uv52L51RuLcZahRIT8zfwHjX2C2UYh4/Y8GpRvwR7o216oh/oDxjzM3cx"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
   <script src="hero-photos.js?v=consent-20261126" integrity="sha384-hOeYdmnxlT+uD8H9s1/f8mwhzp0brtG8g5QaauHmsoy6MTOMepWOikxpxbe9y5M5"></script>
