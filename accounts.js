@@ -8,7 +8,7 @@
   const MIN_PASSWORD = 8;
   // Email + password sign-in. Shown on preview links for testing; on the live site it stays
   // off until Supabase can send code emails (Authentication > Emails > SMTP). Set to true then.
-  const EMAIL_ACCOUNTS_LIVE = false;
+  const EMAIL_ACCOUNTS_LIVE = true;
   const EMAIL_ACCOUNTS = EMAIL_ACCOUNTS_LIVE || location.hostname !== "camping-classics.pages.dev";
 
   const DEVICE_TRIPS_KEY = "camping-classics-saved-trips-v15";
