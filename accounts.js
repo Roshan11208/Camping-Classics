@@ -513,8 +513,32 @@
       reset: () => ({ title: "Choose a new password", lede: "Enter the code we sent to " + pendingEmail + " and a new password." })
     };
 
+    /* "Open Gmail" (or Outlook, Yahoo...) next to the code, based on the email address */
+    const MAIL_APPS = [
+      { domains: ["gmail.com", "googlemail.com"], name: "Gmail",
+        url: () => "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent('"Camping Classics" code') },
+      { domains: ["outlook.com", "hotmail.com", "live.com", "msn.com"], name: "Outlook", url: () => "https://outlook.live.com/mail/" },
+      { domains: ["yahoo.com", "ymail.com", "rocketmail.com"], name: "Yahoo Mail", url: () => "https://mail.yahoo.com/" },
+      { domains: ["icloud.com", "me.com", "mac.com"], name: "iCloud Mail", url: () => "https://www.icloud.com/mail/" },
+      { domains: ["aol.com"], name: "AOL Mail", url: () => "https://mail.aol.com/" },
+      { domains: ["proton.me", "protonmail.com", "pm.me"], name: "Proton Mail", url: () => "https://mail.proton.me/" }
+    ];
+    function renderOpenMail(linkId) {
+      const link = document.getElementById(linkId);
+      if (!link) return;
+      const domain = (pendingEmail.split("@")[1] || "").toLowerCase();
+      const app = MAIL_APPS.find(entry => entry.domains.includes(domain));
+      link.hidden = !app;
+      if (!app) return;
+      link.href = app.url();
+      link.querySelector("span").textContent = "Open " + app.name;
+      link.setAttribute("aria-label", "Open " + app.name + " in a new tab to find your code");
+    }
+
     function setStep(step) {
       signInDialog.dataset.step = step;
+      if (step === "verify") renderOpenMail("accountOpenMail");
+      if (step === "reset") renderOpenMail("accountOpenMailReset");
       const copy = step === "start" ? baseCopy : step === "email" ? emailCopy() : STEP_COPY[step]();
       $("#accountSignInTitle").textContent = copy.title;
       $("#accountSignInLede").textContent = copy.lede;

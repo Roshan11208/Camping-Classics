@@ -952,3 +952,28 @@ html[data-theme="dark"] .acct-cal { border-color: #6b5a33; }
   cursor: pointer;
 }
 .account-error-action:focus-visible { outline: 3px solid #bb882c; outline-offset: 2px; border-radius: 4px; }
+
+/* Open Gmail / Outlook / ... pill on the code screens */
+.account-open-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0 0 14px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.account-open-mail[hidden] { display: none; }
+.account-open-mail svg { flex: none; color: var(--primary); }
+.account-open-mail .account-open-mail-ext { color: var(--muted); }
+.account-open-mail:hover { border-color: var(--primary); background: var(--alt); }
+.account-open-mail:focus-visible { outline: 3px solid #bb882c; outline-offset: 2px; }
+.account-signin .account-step[data-for="verify"] .account-progress { margin-bottom: 14px; }

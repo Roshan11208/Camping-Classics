@@ -739,6 +739,7 @@
             <li class="is-done"><span>1</span>Your details</li>
             <li class="is-current"><span>2</span>Confirm email</li>
           </ol>
+          <a class="account-open-mail" id="accountOpenMail" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span>Open Gmail</span><svg class="account-open-mail-ext" viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v8M16 4l-9 9"/></svg></a>
           <label class="account-field-label" for="accountCode">6-digit code</label>
           <div class="otp" data-otp="accountCode" data-auto="1">
             <input class="otp-input" id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false">
@@ -760,6 +761,7 @@
         </form>
 
         <form class="account-step account-form" data-for="reset" id="accountResetForm" novalidate>
+          <a class="account-open-mail" id="accountOpenMailReset" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span>Open Gmail</span><svg class="account-open-mail-ext" viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v8M16 4l-9 9"/></svg></a>
           <label class="account-field-label" for="accountResetCode">6-digit code</label>
           <div class="otp" data-otp="accountResetCode">
             <input class="otp-input" id="accountResetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false">
@@ -1052,7 +1054,7 @@
   </dialog>
   <script src="privacy.js?v=consent-20261126" integrity="sha384-TliTcscqkenq2PVJVkU8zQWhU8Q2kJabYACU/A1aEyxE69AWe+BG/js9Jr8lJPZT"></script>
   <script src="vendor/leaflet.min.js" integrity="sha384-n+BTYiUcIQX4oNbtEyUQXKW23Ht2vgq99XIkT/6rnj1YY+dd0zrWFE5faeudmoll"></script>
-  <script src="accounts.js?v=2" integrity="sha384-92VwXw0Ctblzyr6R74PeXh7W4qY/I6GiP8YOukVXcVr54aIjNaVcVnf4Bp2W68FU"></script>
+  <script src="accounts.js?v=2" integrity="sha384-vdAXDgRryuNnKTcfTvdTcu91jp5e6MDmoHImF4DKF7/R5Mv1KQ/05ClwU94q5Ffj"></script>
   <script src="script.js?v=accounts-1" integrity="sha384-iqnro1GtKr4VIKddykAWDo7s+rNuh3ckoIrQLOvoLbA0kA4B8nERSUKSrWgngiNF"></script>
   <script src="vendor/xlsx-0.20.3.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"></script>
   <script src="excel.js?v=57" integrity="sha384-5B7SvqcveP23NOjcqsA+f8dh7Hgh6fH40VVQcqoo95h6njKjVWfrKQnY3cMRIXm0"></script>
