@@ -1,4 +1,4 @@
-const CACHE_NAME = "camping-classics-app-3";
+const CACHE_NAME = "camping-classics-app-4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE_ASSETS = [
   "./hero-photos.js?v=consent-20261126",
   "./card-browser.css?v=58",
   "./card-browser.js?v=58",
-  "./accounts.js?v=2",
+  "./accounts.js?v=3",
   "./account.css?v=2",
   "./app.css?v=2",
   "./app-shell.js?v=2",
-  "./tools.js?v=2",
+  "./tools.js?v=3",
   "./tools.css?v=2",
   "./script.js?v=tools-1",
   "./manifest.webmanifest",
@@ -28,7 +28,7 @@ const CORE_ASSETS = [
   "./assets/icon-512.png",
   "./assets/icon-maskable-512.png",
   "./assets/icon-180.png",
-  "./privacy.js?v=consent-20261126",
+  "./privacy.js?v=consent-20261206",
   "./excel.js?v=57",
   "./excel-worker.js",
   "./vendor/xlsx-0.20.3.min.js"

@@ -51,6 +51,10 @@
   function iso(date) { return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`; }
   const fmtDay = date => date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
   const fmtTime = date => date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  // Analytics: records that a feature was used, never what someone typed.
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
   function trip() {
     try { return (window.CampApp && window.CampApp.currentTrip()) || {}; } catch { return {}; }
   }
@@ -206,7 +210,7 @@
     filters.forEach(filter => {
       chipRow.append(el("button", {
         type: "button", class: "chip", "aria-pressed": String(filter === gameFilter), text: filter,
-        onclick: () => { gameFilter = filter; renderGames(); }
+        onclick: () => { gameFilter = filter; renderGames(); track("game_filter", { filter }); }
       }));
     });
   }
@@ -239,6 +243,7 @@
     const game = allGames().find(item => item.id === id);
     if (!game) return;
     currentGameId = id;
+    track("game_open", { game_name: game.custom ? "(your game)" : game.name, custom_game: game.custom });
     const content = $("gameSheetContent");
     $("gameSheetTitle").textContent = game.name;
     const facts = el("dl", { class: "detail-facts" }, [
@@ -271,6 +276,7 @@
           return;
         }
         myGames = myGames.filter(item => item.id !== game.id);
+        track("game_delete");
         save(MY_GAMES_KEY, myGames);
         renderGames();
         closeSheet($("gameSheet"));
@@ -313,6 +319,7 @@
   // A quick shuffle across the cards before the pick opens
   function surprise() {
     const pick = randomGame(null);
+    track("game_surprise", { filter: gameFilter });
     if (!pick) return;
     const tiles = [...gameGrid.querySelectorAll(".game-tile")];
     if (reduceMotion() || tiles.length < 3) { openGame(pick.id, surpriseButton); return; }
@@ -386,6 +393,7 @@
       $("addGameStatus").textContent = "This browser isn’t letting the app save. Check that private browsing is off.";
       return;
     }
+    track(editingId ? "game_edit" : "game_add", { steps: game.steps.length });
     gameFilter = editingId ? gameFilter : "Yours";
     renderGames();
     closeSheet($("addGameSheet"), true);
@@ -442,6 +450,7 @@
   function openGuide(index, opener) {
     const guide = guides[index];
     if (!guide) return;
+    track("guide_open", { guide_title: guide.title, guide_number: index + 1 });
     readGuides.add(guide.title);
     save(READ_KEY, [...readGuides]);
     renderGuides();
@@ -508,10 +517,14 @@
     $("appearanceAutoName").textContent = phone.matches ? "Match my phone" : "Match my computer";
   }
   settingsSheet?.addEventListener("change", event => {
-    if (event.target.name === "appearance" && window.CampTheme) window.CampTheme.set(event.target.value);
+    if (event.target.name === "appearance" && window.CampTheme) {
+      window.CampTheme.set(event.target.value);
+      track("theme_change", { theme: event.target.value });
+    }
     if (event.target.name === "units") {
       try { localStorage.setItem("camping-classics-units", event.target.value); } catch (_) { /* session only */ }
       document.dispatchEvent(new CustomEvent("camp-units"));
+      track("units_change", { units: event.target.value });
     }
   });
   document.addEventListener("camp-theme", syncSettings);
@@ -559,12 +572,15 @@
   }
   shareFields.forEach(id => $(id)?.addEventListener("input", updateShare));
   $("shareNative")?.addEventListener("click", async () => {
-    try { await navigator.share({ title: "My camping trip plan", text: shareMessage() }); }
+    try { await navigator.share({ title: "My camping trip plan", text: shareMessage() }); track("share_plan", { method: "share_sheet" }); }
     catch (error) { if (error && error.name !== "AbortError") $("shareStatus").textContent = "Sharing didn’t open. Try Text, Email or Copy."; }
   });
+  $("shareText")?.addEventListener("click", () => track("share_plan", { method: "text" }));
+  $("shareEmail")?.addEventListener("click", () => track("share_plan", { method: "email" }));
   $("shareCopy")?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(shareMessage());
+      track("share_plan", { method: "copy" });
       $("shareStatus").textContent = "Copied. Paste it into any message.";
     } catch (_) {
       $("shareStatus").textContent = "Couldn’t copy here. Select the message above and copy it.";
@@ -619,7 +635,8 @@
   $("calGoogle")?.addEventListener("click", event => {
     updateGoogleLink();
     const v = calendarValues();
-    if (v.error) { event.preventDefault(); $("calStatus").textContent = v.error; $("calStatus").classList.add("is-error"); }
+    if (v.error) { event.preventDefault(); $("calStatus").textContent = v.error; $("calStatus").classList.add("is-error"); return; }
+    track("calendar_add", { calendar: "google", trip_days: Math.round((v.end - v.start) / 86400000) + 1 });
   });
   $("calendarForm")?.addEventListener("submit", event => {
     event.preventDefault();
@@ -654,6 +671,7 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     status.textContent = "Calendar file ready. Open it to add the trip.";
+    track("calendar_add", { calendar: "ics", reminder_days: reminder, trip_days: Math.round((v.end - v.start) / 86400000) + 1 });
   });
 
   /* ================= Sun & moon ================= */
@@ -776,6 +794,7 @@
     skyStatus("Finding you…");
     navigator.geolocation.getCurrentPosition(position => {
       skyPlace = { lat: position.coords.latitude, lon: position.coords.longitude, label: "Near your location" };
+      track("sky_lookup", { source: "my_location" });
       skyStatus("");
       renderSky();
     }, () => skyStatus("Location is off for this site. Search for a city or ZIP code instead.", true),
@@ -791,6 +810,7 @@
       const place = await window.CampApp.geocode(query);
       if (!Number.isFinite(place.lat) || !Number.isFinite(place.lon)) throw new Error("We couldn’t find that place.");
       skyPlace = { lat: place.lat, lon: place.lon, label: "Near " + String(place.label || query).split(",").slice(0, 2).join(",") };
+      track("sky_lookup", { source: "search" });
       skyStatus("");
       renderSky();
     } catch (error) {
@@ -867,11 +887,13 @@
   function showRecipe(id) {
     const recipe = RECIPES.find(item => item.id === id);
     if (!recipe) return;
+    track("recipe_open", { recipe: recipe.name });
     const status = el("p", { class: "tool-status", "aria-live": "polite" });
     const addBtn = el("button", { type: "button", class: "btn primary" }, [svg('<path d="M12 5v14M5 12h14"/>', 16), el("span", { text: "Add ingredients to packing list" })]);
     addBtn.addEventListener("click", () => {
       if (!window.CampApp || !window.CampApp.addPackingItems) return;
       const added = window.CampApp.addPackingItems(recipe.ingredients, "Food & Water");
+      track("recipe_add_ingredients", { recipe: recipe.name, items_added: added });
       if (added) {
         status.textContent = `Added ${added} ${added === 1 ? "item" : "items"} to Food & Water.`;
         toast(`Added ${added} ${added === 1 ? "item" : "items"} to your packing list.`, {
@@ -922,7 +944,17 @@
     const trigger = event.target.closest("[data-tool]");
     if (!trigger || !TOOLS[trigger.dataset.tool]) return;
     event.preventDefault();
+    track("tool_open", { tool: trigger.dataset.tool, from: trigger.closest(".more-menu") ? "more_menu" : "camp_tools" });
     openSheet(TOOLS[trigger.dataset.tool](), trigger);
+  });
+
+  // Phone tabs: which screens people use
+  let lastScreen = window.AppShell ? window.AppShell.current() : null;
+  document.addEventListener("appscreen", event => {
+    const screen = event.detail && event.detail.screen;
+    if (!screen || screen === lastScreen) return;
+    if (lastScreen) track("tab_view", { tab: screen });
+    lastScreen = screen;
   });
 
   renderRecipeList();

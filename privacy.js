@@ -13,6 +13,12 @@
 
   const readPreference = () => document.cookie.split('; ').find(cookie => cookie.startsWith(preferenceName + '='))?.split('=')[1];
   const privacySignal = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  // Europe and the UK need consent before any measurement, so nothing loads there until Allow.
+  const consentRegion = () => {
+    try { return /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); }
+    catch { return true; }
+  };
+  const granted = () => readPreference() === 'yes';
 
   function clearAnalyticsCookies() {
     for (const part of document.cookie.split('; ')) {
@@ -23,20 +29,29 @@
       }
     }
   }
-  function disableAnalytics() {
+  function turnOff() {
     window['ga-disable-' + analyticsId] = true;
     if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
     window.gtag = undefined;
     clearAnalyticsCookies();
   }
-  function enableAnalytics() {
-    if (loaded || privacySignal() || readPreference() !== 'yes') return;
+  // Load Google Analytics. Without permission it runs cookieless: no cookies are set or read,
+  // and Google only receives anonymous visit counts. With permission it may use its cookies.
+  function load() {
+    if (privacySignal()) { turnOff(); return; }
+    if (!granted() && consentRegion()) { turnOff(); return; }
+    if (loaded) {
+      window.gtag('consent', 'update', { analytics_storage: granted() ? 'granted' : 'denied' });
+      if (!granted()) clearAnalyticsCookies();
+      return;
+    }
     loaded = true;
     window['ga-disable-' + analyticsId] = false;
-    window.dataLayer = [];
+    window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', {
-      analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      analytics_storage: granted() ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     window.gtag('js', new Date());
     window.gtag('config', analyticsId, {
@@ -45,6 +60,7 @@
       // Never include a shared trip, search query or referrer in a page view.
       page_location: location.origin + location.pathname, page_referrer: ''
     });
+    if (!granted()) clearAnalyticsCookies();
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
@@ -54,7 +70,7 @@
     if (!allow || !status) return;
     allow.disabled = privacySignal();
     status.textContent = privacySignal()
-      ? 'Your browser privacy signal is on. Optional analytics stays off.'
+      ? 'Your browser privacy signal is on. Analytics stays off.'
        : '';
   }
   function rememberPreference(yes) {
@@ -62,8 +78,7 @@
   }
   updateConsentControls();
   const previous = readPreference();
-  if (previous === 'yes' && !privacySignal()) enableAnalytics();
-  else disableAnalytics();
+  load();
   if (panel) panel.hidden = previous === 'no' || previous === 'yes' || privacySignal();
   settings?.addEventListener('click', () => {
     updateConsentControls();
@@ -73,13 +88,12 @@
   deny?.addEventListener('click', () => {
     rememberPreference(false);
     panel.hidden = true;
-    disableAnalytics();
-    if (loaded) location.reload();
+    load();
   });
   allow?.addEventListener('click', () => {
     if (privacySignal()) return;
     rememberPreference(true);
     panel.hidden = true;
-    enableAnalytics();
+    load();
   });
 })();

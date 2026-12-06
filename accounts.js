@@ -6,6 +6,10 @@
   const SUPABASE_URL = "https://rrxbohzpnersqjuvyqfr.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gVhAuxwlgveqY1KomyWJ2g_XFpvnggs";
   const MIN_PASSWORD = 8;
+  // Analytics: records only that a sign-in or sign-up happened and how (never the email).
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
   // Email + password sign-in. Shown on preview links for testing; on the live site it stays
   // off until Supabase can send code emails (Authentication > Emails > SMTP). Set to true then.
   const EMAIL_ACCOUNTS_LIVE = true;
@@ -292,7 +296,10 @@
     localStorage.removeItem(PKCE_KEY);
     if (!pkce || !pkce.verifier) return { error: "Sign-in started in a different window. Try again here." };
     try {
-      storeSession(await authFetch("token?grant_type=pkce", { auth_code: code, code_verifier: pkce.verifier }));
+      const data = await authFetch("token?grant_type=pkce", { auth_code: code, code_verifier: pkce.verifier });
+      storeSession(data);
+      const created = Date.parse(data && data.user && data.user.created_at);
+      track(Number.isFinite(created) && Date.now() - created < 10 * 60000 ? "sign_up" : "login", { method: "Google" });
       return { ok: true };
     } catch (e) {
       return { error: "Couldn't finish signing in. Try again." };
@@ -1011,12 +1018,13 @@
           await withBusy(button, signup ? "Creating account…" : "Signing in…", async () => {
             if (signup) {
               const result = await signUpWithPassword(email, password);
-              if (result.signedIn) { await finishSignIn("Account created. Welcome to Camping Classics."); return; }
+              if (result.signedIn) { track("sign_up", { method: "Email" }); await finishSignIn("Account created. Welcome to Camping Classics."); return; }
               pendingEmail = email;
               otpVerify.clear();
               setStep("verify");
             } else {
               await signInWithPassword(email, password);
+              track("login", { method: "Email" });
               await finishSignIn();
             }
           });
@@ -1055,6 +1063,7 @@
         try {
           await withBusy($("#accountVerify"), "Checking…", () => otpVerify.run(() => verifySignupCode(pendingEmail, code)));
         } catch (error) { setError(friendlyAuthError(error)); return; }
+        track("sign_up", { method: "Email" });
         await finishSignIn("Email confirmed. Welcome to Camping Classics.");
       });
 
