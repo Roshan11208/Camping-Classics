@@ -540,6 +540,10 @@
       signInDialog.dataset.mode = mode;
       const signup = mode === "signup";
       $("#accountPassword").setAttribute("autocomplete", signup ? "new-password" : "current-password");
+      $("#accountPassword").value = "";
+      $("#accountPassword").type = "password";
+      const reveal = signInDialog.querySelector("[data-reveal^='accountPassword']");
+      if (reveal) { reveal.setAttribute("aria-pressed", "false"); reveal.setAttribute("aria-label", "Show password"); }
       $("#accountPasswordSubmit .btn-label").textContent = signup ? "Create account" : "Sign in";
       $("#accountTabSignin").setAttribute("aria-selected", String(!signup));
       $("#accountTabSignup").setAttribute("aria-selected", String(signup));
@@ -548,9 +552,17 @@
       setStep("email");
     }
 
-    function setError(message) {
+    function setError(message, action) {
       const el = $("#accountSignInError");
       el.textContent = message || "";
+      if (message && action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "account-error-action";
+        button.textContent = action.label;
+        button.addEventListener("click", action.run);
+        el.append(" ", button);
+      }
       el.hidden = !message;
       if (message) setNotice("");
     }
@@ -893,7 +905,7 @@
       if (error instanceof TypeError) return "You're offline. Connect to the internet and try again.";
       if (error && error.status === 429 || code === "over_email_send_rate_limit" || code === "over_request_rate_limit")
         return "Too many tries. Wait a minute, then try again.";
-      if (code === "invalid_credentials" || msg.includes("invalid login credentials")) return "That email and password don't match. Check them, or reset your password.";
+      if (code === "invalid_credentials" || msg.includes("invalid login credentials")) return "No account matches that email and password.";
       if (code === "user_already_exists" || msg.includes("already registered")) return "An account with this email already exists. Sign in instead.";
       if (code === "weak_password" || msg.includes("password should")) return "Choose a stronger password with at least " + MIN_PASSWORD + " characters.";
       if (code === "otp_expired" || msg.includes("expired") || msg.includes("invalid")) return "That code didn't work or has expired. Check it, or send a new one.";
@@ -997,6 +1009,13 @@
             setMode("signin");
             $("#accountEmail").value = email;
             setError(friendlyAuthError(error));
+            return;
+          }
+          if (!signup && (error.code === "invalid_credentials" || /invalid login credentials/i.test(error.message))) {
+            setError(friendlyAuthError(error) + " New here?", {
+              label: "Create an account",
+              run: () => { setMode("signup"); $("#accountEmail").value = email; setTimeout(() => $("#accountPassword").focus(), 40); }
+            });
             return;
           }
           setError(friendlyAuthError(error));

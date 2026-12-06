@@ -939,3 +939,16 @@ html[data-theme="dark"] .acct-cal { border-color: #6b5a33; }
 .account-signout-link { padding: 6px 8px; color: var(--muted); font-size: .86rem; font-weight: 600; }
 .account-signout-link:hover { color: var(--text); }
 
+
+.account-error-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.account-error-action:focus-visible { outline: 3px solid #bb882c; outline-offset: 2px; border-radius: 4px; }
